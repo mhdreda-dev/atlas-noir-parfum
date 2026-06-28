@@ -2,16 +2,22 @@
 
 import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
+import dynamic from "next/dynamic"
 import { Navigation } from "@/components/navigation"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
-import { Trash2, Edit2, Plus, Package, DollarSign, AlertCircle, Search } from "lucide-react"
+import { Trash2, Edit2, Plus, Package, DollarSign, AlertCircle, Search, SlidersHorizontal } from "lucide-react"
 import { ProductForm } from "@/components/admin/product-form"
 import { formatPrice } from "@/lib/constants"
 import { BRAND_IMAGE, getSafeProductImage } from "@/lib/local-images"
 import { PRODUCT_GENDER_LABELS, type ProductGender } from "@/lib/product-gender"
+
+const InventoryChart = dynamic(
+  () => import("@/components/admin/inventory-chart").then((module) => module.InventoryChart),
+  { ssr: false },
+)
 
 interface Product {
   id: number
@@ -34,6 +40,9 @@ export default function AdminDashboard() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [successMessage, setSuccessMessage] = useState("")
   const [searchQuery, setSearchQuery] = useState("")
+  const [stockFilter, setStockFilter] = useState<"all" | "low" | "sold-out">("all")
+  const [selectedIds, setSelectedIds] = useState<number[]>([])
+  const [isBulkDeleting, setIsBulkDeleting] = useState(false)
 
   // Check authentication
   useEffect(() => {
@@ -147,14 +156,30 @@ export default function AdminDashboard() {
   const lowStockProducts = products.filter((p) => p.stock_quantity > 0 && p.stock_quantity <= 5)
   const totalValue = products.reduce((sum, p) => sum + p.price * p.stock_quantity, 0)
   const normalizedSearch = searchQuery.trim().toLocaleLowerCase("fr")
-  const filteredProducts = normalizedSearch
-    ? products.filter((product) =>
-        [product.name, product.description, product.notes, PRODUCT_GENDER_LABELS[product.gender]]
-          .join(" ")
-          .toLocaleLowerCase("fr")
-          .includes(normalizedSearch),
-      )
-    : products
+  const filteredProducts = products.filter((product) => {
+    const matchesSearch = !normalizedSearch
+      || [product.name, product.description, product.notes, PRODUCT_GENDER_LABELS[product.gender]]
+        .join(" ")
+        .toLocaleLowerCase("fr")
+        .includes(normalizedSearch)
+    const matchesStock = stockFilter === "all"
+      || (stockFilter === "low" && product.stock_quantity > 0 && product.stock_quantity <= 5)
+      || (stockFilter === "sold-out" && product.stock_quantity === 0)
+    return matchesSearch && matchesStock
+  })
+
+  const handleBulkDelete = async () => {
+    if (selectedIds.length === 0 || !confirm(`Supprimer ${selectedIds.length} produit(s) sélectionné(s) ?`)) return
+    setIsBulkDeleting(true)
+    try {
+      await Promise.all(selectedIds.map((id) => fetch(`/api/products/${id}`, { method: "DELETE" })))
+      setProducts((current) => current.filter((product) => !selectedIds.includes(product.id)))
+      setSelectedIds([])
+      setSuccessMessage("Produits sélectionnés supprimés avec succès.")
+    } finally {
+      setIsBulkDeleting(false)
+    }
+  }
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-background">
@@ -251,6 +276,8 @@ export default function AdminDashboard() {
           </div>
         )}
 
+        {!loading && products.length > 0 && <InventoryChart products={products} />}
+
         {/* Add/Edit Form */}
         {(showForm || editingProduct) && (
           <Card className="luxury-glass mb-8 p-4 sm:p-6">
@@ -276,7 +303,7 @@ export default function AdminDashboard() {
         )}
 
         {!loading && products.length > 0 && (
-          <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div className="relative w-full sm:max-w-md">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground/45" />
               <Input
@@ -288,7 +315,43 @@ export default function AdminDashboard() {
                 aria-label="Rechercher un produit"
               />
             </div>
-            <p className="text-sm text-foreground/60">{filteredProducts.length} résultat(s)</p>
+            <div className="flex flex-wrap items-center gap-2">
+              <SlidersHorizontal className="h-4 w-4 text-primary" />
+              {[
+                { value: "all", label: "Tous" },
+                { value: "low", label: "Stock faible" },
+                { value: "sold-out", label: "Rupture" },
+              ].map((filter) => (
+                <Button
+                  key={filter.value}
+                  type="button"
+                  size="sm"
+                  variant={stockFilter === filter.value ? "default" : "outline"}
+                  onClick={() => setStockFilter(filter.value as typeof stockFilter)}
+                  className="min-h-10"
+                >
+                  {filter.label}
+                </Button>
+              ))}
+              <span className="text-sm text-foreground/60">{filteredProducts.length} résultat(s)</span>
+            </div>
+          </div>
+        )}
+
+        {selectedIds.length > 0 && (
+          <div className="mb-4 flex flex-col gap-3 rounded-lg border border-primary/25 bg-[#2A2A2A] p-3 text-white sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm font-semibold">{selectedIds.length} produit(s) sélectionné(s)</p>
+            <Button
+              type="button"
+              size="sm"
+              variant="destructive"
+              onClick={handleBulkDelete}
+              disabled={isBulkDeleting}
+              className="min-h-10"
+            >
+              <Trash2 className="h-4 w-4" />
+              {isBulkDeleting ? "Suppression..." : "Supprimer la sélection"}
+            </Button>
           </div>
         )}
 
@@ -325,6 +388,15 @@ export default function AdminDashboard() {
               <table className="min-w-[860px] w-full">
                 <thead>
                   <tr className="border-b border-border bg-white/65">
+                    <th className="px-4 py-4 text-left sm:px-6">
+                      <input
+                        type="checkbox"
+                        aria-label="Sélectionner tous les produits affichés"
+                        checked={filteredProducts.length > 0 && filteredProducts.every((product) => selectedIds.includes(product.id))}
+                        onChange={(event) => setSelectedIds(event.target.checked ? filteredProducts.map((product) => product.id) : [])}
+                        className="h-4 w-4 accent-primary"
+                      />
+                    </th>
                     <th className="px-4 py-4 text-left font-semibold sm:px-6">Product</th>
                     <th className="px-4 py-4 text-left font-semibold sm:px-6">Genre</th>
                     <th className="px-4 py-4 text-left font-semibold sm:px-6">Price</th>
@@ -337,6 +409,15 @@ export default function AdminDashboard() {
                 <tbody>
                   {filteredProducts.map((product) => (
                     <tr key={product.id} className="border-b border-border transition hover:bg-white/65">
+                      <td className="px-4 py-4 sm:px-6">
+                        <input
+                          type="checkbox"
+                          aria-label={`Sélectionner ${product.name}`}
+                          checked={selectedIds.includes(product.id)}
+                          onChange={(event) => setSelectedIds((current) => event.target.checked ? [...current, product.id] : current.filter((id) => id !== product.id))}
+                          className="h-4 w-4 accent-primary"
+                        />
+                      </td>
                       <td className="px-4 py-4 sm:px-6">
                         <div className="flex gap-3 items-center">
                           <img

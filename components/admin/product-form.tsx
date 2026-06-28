@@ -28,6 +28,7 @@ interface ProductFormProps {
 
 export function ProductForm({ initialData, onSubmit, isLoading }: ProductFormProps) {
   const [imageFileName, setImageFileName] = useState("")
+  const [cropPosition, setCropPosition] = useState({ x: 50, y: 50 })
   const [formData, setFormData] = useState(
     initialData || {
       name: "",
@@ -40,6 +41,7 @@ export function ProductForm({ initialData, onSubmit, isLoading }: ProductFormPro
     },
   )
   const [error, setError] = useState<string | null>(null)
+  const [cropMessage, setCropMessage] = useState("")
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
@@ -49,8 +51,7 @@ export function ProductForm({ initialData, onSubmit, isLoading }: ProductFormPro
     }))
   }
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
+  const processImageFile = (file?: File) => {
     if (!file) return
 
     setImageFileName(file.name)
@@ -60,6 +61,37 @@ export function ProductForm({ initialData, onSubmit, isLoading }: ProductFormPro
       setFormData((prev) => ({ ...prev, image_url: result }))
     }
     reader.readAsDataURL(file)
+  }
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    processImageFile(e.target.files?.[0])
+  }
+
+  const applySquareCrop = () => {
+    if (!formData.image_url?.startsWith("data:image/")) {
+      setError("Le recadrage est disponible pour les images importées depuis votre appareil.")
+      return
+    }
+
+    const image = new Image()
+    image.onload = () => {
+      const size = Math.min(image.naturalWidth, image.naturalHeight)
+      const maxX = image.naturalWidth - size
+      const maxY = image.naturalHeight - size
+      const sourceX = (cropPosition.x / 100) * maxX
+      const sourceY = (cropPosition.y / 100) * maxY
+      const canvas = document.createElement("canvas")
+      canvas.width = Math.min(size, 1200)
+      canvas.height = Math.min(size, 1200)
+      const context = canvas.getContext("2d")
+      if (!context) return
+      context.drawImage(image, sourceX, sourceY, size, size, 0, 0, canvas.width, canvas.height)
+      setFormData((current) => ({ ...current, image_url: canvas.toDataURL("image/jpeg", 0.88) }))
+      setCropPosition({ x: 50, y: 50 })
+      setCropMessage("Recadrage carré appliqué.")
+      setError(null)
+    }
+    image.src = formData.image_url
   }
 
   const handleGenderChange = (gender: ProductGender) => {
@@ -184,19 +216,31 @@ export function ProductForm({ initialData, onSubmit, isLoading }: ProductFormPro
               disabled={isLoading}
               className="min-h-11"
             />
-            <input
-              type="file"
-              accept="image/*"
-              onChange={handleFileChange}
-              disabled={isLoading}
-              className="max-w-full text-sm"
-            />
+            <div
+              onDragOver={(event) => event.preventDefault()}
+              onDrop={(event) => {
+                event.preventDefault()
+                processImageFile(event.dataTransfer.files?.[0])
+              }}
+              className="rounded-lg border border-dashed border-primary/40 bg-primary/5 p-4 text-center transition hover:bg-primary/10"
+            >
+              <p className="text-sm font-semibold">Glissez-déposez une image ici</p>
+              <p className="mt-1 text-xs text-foreground/55">ou sélectionnez un fichier</p>
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handleFileChange}
+                disabled={isLoading}
+                className="mt-3 max-w-full text-sm"
+              />
+            </div>
             {formData.image_url && (
-              <div className="flex items-center gap-3 rounded-lg border border-primary/20 bg-white/65 p-3">
+              <div className="grid gap-3 rounded-lg border border-primary/20 bg-white/65 p-3 sm:grid-cols-[auto_1fr] sm:items-center">
                 <img
                   src={getSafeProductImage(formData.image_url)}
                   alt="Aperçu du produit"
-                  className="h-24 w-24 rounded-lg border border-border object-contain"
+                  className="h-24 w-24 rounded-lg border border-border object-cover"
+                  style={{ objectPosition: `${cropPosition.x}% ${cropPosition.y}%` }}
                   onError={(event) => {
                     event.currentTarget.src = BRAND_IMAGE
                   }}
@@ -205,6 +249,34 @@ export function ProductForm({ initialData, onSubmit, isLoading }: ProductFormPro
                   <p className="text-sm font-semibold">Aperçu de l'image</p>
                   <p className="mt-1 truncate text-xs text-foreground/60">{imageFileName || "Image actuelle du produit"}</p>
                   <p className="mt-1 text-xs text-primary">Recadrage préservé · sans déformation</p>
+                  <div className="mt-3 grid gap-2">
+                    <label className="text-xs text-foreground/65">
+                      Position horizontale
+                      <input
+                        type="range"
+                        min="0"
+                        max="100"
+                        value={cropPosition.x}
+                        onChange={(event) => setCropPosition((current) => ({ ...current, x: Number(event.target.value) }))}
+                        className="mt-1 block w-full accent-primary"
+                      />
+                    </label>
+                    <label className="text-xs text-foreground/65">
+                      Position verticale
+                      <input
+                        type="range"
+                        min="0"
+                        max="100"
+                        value={cropPosition.y}
+                        onChange={(event) => setCropPosition((current) => ({ ...current, y: Number(event.target.value) }))}
+                        className="mt-1 block w-full accent-primary"
+                      />
+                    </label>
+                    <Button type="button" variant="outline" size="sm" onClick={applySquareCrop} className="min-h-10">
+                      Appliquer le recadrage
+                    </Button>
+                    {cropMessage && <p className="text-xs font-medium text-emerald-700">{cropMessage}</p>}
+                  </div>
                 </div>
               </div>
             )}

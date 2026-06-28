@@ -2,13 +2,19 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
+import dynamic from "next/dynamic"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { formatPrice, getWhatsAppLink } from "@/lib/constants"
 import { BRAND_IMAGE, getSafeProductImage } from "@/lib/local-images"
 import { PRODUCT_GENDER_LABELS, type ProductGender } from "@/lib/product-gender"
 import { motion, useReducedMotion } from "framer-motion"
-import { Eye, MessageCircle, Sparkles, Trophy } from "lucide-react"
+import { Eye, GitCompareArrows, Heart, MessageCircle, Sparkles, Trophy } from "lucide-react"
+
+const ProductQuickView = dynamic(
+  () => import("@/components/product-quick-view").then((module) => module.ProductQuickView),
+  { ssr: false },
+)
 
 interface ProductCardProps {
   id: number
@@ -28,6 +34,10 @@ export function ProductCard({ id, name, price, image_url, stock_quantity, gender
   const isBestSeller = id % 2 === 0
   const isNewArrival = !isBestSeller
   const [canHoverImage, setCanHoverImage] = useState(false)
+  const [quickViewOpen, setQuickViewOpen] = useState(false)
+  const [isFavorite, setIsFavorite] = useState(false)
+  const [isCompared, setIsCompared] = useState(false)
+  const [galleryFrame, setGalleryFrame] = useState(0)
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(min-width: 640px) and (hover: hover) and (pointer: fine)")
@@ -39,7 +49,22 @@ export function ProductCard({ id, name, price, image_url, stock_quantity, gender
     return () => mediaQuery.removeEventListener("change", updateHoverState)
   }, [])
 
+  useEffect(() => {
+    const favorites = JSON.parse(localStorage.getItem("atlas-favorites") || "[]") as number[]
+    const compared = JSON.parse(localStorage.getItem("atlas-compare") || "[]") as number[]
+    setIsFavorite(favorites.includes(id))
+    setIsCompared(compared.includes(id))
+  }, [id])
+
+  const toggleStoredProduct = (key: "atlas-favorites" | "atlas-compare", active: boolean) => {
+    const current = JSON.parse(localStorage.getItem(key) || "[]") as number[]
+    const next = active ? current.filter((productId) => productId !== id) : Array.from(new Set([...current, id])).slice(-4)
+    localStorage.setItem(key, JSON.stringify(next))
+    return !active
+  }
+
   return (
+    <>
     <motion.div
       className="group luxury-glass flex h-full flex-col overflow-hidden rounded-xl transition duration-300 hover:border-primary/55 hover:shadow-[0_24px_70px_rgba(140,113,64,0.22)]"
       initial={reduceMotion ? false : { opacity: 0, y: 18 }}
@@ -55,7 +80,9 @@ export function ProductCard({ id, name, price, image_url, stock_quantity, gender
           alt={`${name} - Atlas Noir Parfum`}
           loading="lazy"
           decoding="async"
-          className="h-full w-full object-contain object-center transition duration-700 sm:object-cover sm:group-hover:scale-[1.04]"
+          className="h-full w-full object-contain transition duration-700 sm:object-cover sm:group-hover:scale-[1.04]"
+          style={{ objectPosition: ["50% 50%", "46% 48%", "54% 52%"][galleryFrame] }}
+          onMouseEnter={() => setGalleryFrame((frame) => (frame + 1) % 3)}
           onError={(event) => {
             event.currentTarget.src = BRAND_IMAGE
           }}
@@ -77,6 +104,26 @@ export function ProductCard({ id, name, price, image_url, stock_quantity, gender
         <Badge className="absolute right-3 top-3 border border-primary/30 bg-white/82 text-primary backdrop-blur-md">
           {PRODUCT_GENDER_LABELS[gender]}
         </Badge>
+        <div className="absolute bottom-3 left-3 flex gap-2">
+          <button
+            type="button"
+            onClick={() => setIsFavorite(toggleStoredProduct("atlas-favorites", isFavorite))}
+            aria-label={isFavorite ? `Retirer ${name} des favoris` : `Ajouter ${name} aux favoris`}
+            aria-pressed={isFavorite}
+            className="grid h-11 w-11 place-items-center rounded-full border border-white/70 bg-white/88 text-[#2A2A2A] shadow-lg backdrop-blur-md hover:text-primary"
+          >
+            <Heart className={`h-4 w-4 ${isFavorite ? "fill-primary text-primary" : ""}`} />
+          </button>
+          <button
+            type="button"
+            onClick={() => setIsCompared(toggleStoredProduct("atlas-compare", isCompared))}
+            aria-label={isCompared ? `Retirer ${name} du comparateur` : `Comparer ${name}`}
+            aria-pressed={isCompared}
+            className="grid h-11 w-11 place-items-center rounded-full border border-white/70 bg-white/88 text-[#2A2A2A] shadow-lg backdrop-blur-md hover:text-primary"
+          >
+            <GitCompareArrows className={`h-4 w-4 ${isCompared ? "text-primary" : ""}`} />
+          </button>
+        </div>
         <div className="absolute bottom-3 right-3 hidden rounded-full border border-primary/20 bg-white/82 px-3 py-1 text-xs text-foreground/80 opacity-0 backdrop-blur-md transition duration-300 group-hover:opacity-100 sm:block">
           Voir détails
         </div>
@@ -108,6 +155,16 @@ export function ProductCard({ id, name, price, image_url, stock_quantity, gender
         )}
 
         {/* Actions */}
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          onClick={() => setQuickViewOpen(true)}
+          className="min-h-10 w-full border border-primary/15 bg-primary/5 hover:bg-primary/10"
+        >
+          <Eye className="h-4 w-4" />
+          Aperçu rapide
+        </Button>
         <div className="mt-auto grid gap-2 sm:grid-cols-2">
           <Button asChild variant="outline" size="sm" className="min-h-11 bg-white/72 hover:bg-secondary/70">
             <Link href={`/product/${id}`} className="gap-2" aria-label={`Voir les détails de ${name}`}>
@@ -137,5 +194,11 @@ export function ProductCard({ id, name, price, image_url, stock_quantity, gender
         </div>
       </div>
     </motion.div>
+    <ProductQuickView
+      open={quickViewOpen}
+      onOpenChange={setQuickViewOpen}
+      product={{ id, name, price, image_url, stock_quantity, gender }}
+    />
+    </>
   )
 }

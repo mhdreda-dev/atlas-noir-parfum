@@ -24,7 +24,7 @@ export function Footer() {
             </span>
           </div>
 
-          <p className="mx-auto mt-1.5 max-w-[17rem] text-[0.7rem] leading-4 text-[#2A2A2A]/62">
+          <p className="mx-auto mt-1.5 max-w-[17rem] text-[0.7rem] leading-4 text-[#2A2A2A]/78">
             Parfums 10k et senteurs premium pour homme, femme et unisexe.
           </p>
 
@@ -32,7 +32,7 @@ export function Footer() {
             href={`https://wa.me/${BUSINESS_CONFIG.WHATSAPP_NUMBER}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 text-[0.68rem] font-bold uppercase tracking-[0.08em] text-white shadow-lg shadow-[#25D366]/18"
+            className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 text-[0.68rem] font-bold uppercase tracking-[0.08em] text-[#123D24] shadow-lg shadow-[#25D366]/18"
           >
             <MessageCircle className="h-4 w-4" />
             WhatsApp — Réponse rapide
@@ -67,14 +67,14 @@ export function Footer() {
             {["Homme", "Femme", "Unisexe"].map((item) => (
               <span
                 key={item}
-                className="rounded-full border border-[#C8A96B]/24 bg-[#FAF7F2]/78 px-2.5 py-0.5 text-[0.58rem] font-semibold text-[#8C7140]"
+                className="rounded-full border border-[#C8A96B]/24 bg-[#FAF7F2]/90 px-2.5 py-0.5 text-[0.58rem] font-semibold text-[#5C4928]"
               >
                 {item}
               </span>
             ))}
           </div>
 
-          <p className="mt-1.5 text-[0.56rem] uppercase tracking-[0.08em] text-[#2A2A2A]/42">
+          <p className="mt-1.5 text-[0.56rem] uppercase tracking-[0.08em] text-[#2A2A2A]/72">
             © Atlas Noir Parfum
           </p>
         </div>

@@ -24,10 +24,11 @@ import {
   Users,
   Venus,
 } from "lucide-react"
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion"
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion"
 import { Footer } from "@/components/footer"
 import { MotionFloat, MotionPress, MotionReveal } from "@/components/luxury-motion"
 import { Navigation } from "@/components/navigation"
+import { LiveSocialProof } from "@/components/live-social-proof"
 import { Button } from "@/components/ui/button"
 import { BUSINESS_CONFIG, formatPrice, getWhatsAppLink } from "@/lib/constants"
 import { BRAND_IMAGE, getSafeProductImage } from "@/lib/local-images"
@@ -262,6 +263,8 @@ export default function Home() {
   const glowY = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : -22])
   const mistY = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : -48])
   const particlesY = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : -28])
+  const pointerX = useMotionValue(0)
+  const parallaxX = useSpring(pointerX, { stiffness: 70, damping: 18 })
 
   useEffect(() => {
     setHasMounted(true)
@@ -293,11 +296,20 @@ export default function Home() {
   return (
     <div className="min-h-screen overflow-x-hidden bg-[#FAF7F2] text-[#2A2A2A]">
       <Navigation />
+      <LiveSocialProof />
 
       <main className="pb-24 md:pb-0">
         <section
           ref={heroRef}
-          className="relative isolate flex min-h-[760px] overflow-hidden px-4 py-5 sm:min-h-[780px] sm:px-6 sm:py-8 lg:min-h-[calc(100svh-12rem)] lg:px-8 lg:py-8 xl:min-h-[720px]"
+          onPointerMove={(event) => {
+            if (reduceMotion || event.pointerType === "touch") return
+            const rect = event.currentTarget.getBoundingClientRect()
+            pointerX.set(((event.clientX - rect.left) / rect.width - 0.5) * 18)
+          }}
+          onPointerLeave={() => {
+            pointerX.set(0)
+          }}
+          className="luxury-light-sweep relative isolate flex min-h-[760px] overflow-hidden px-4 py-5 sm:min-h-[780px] sm:px-6 sm:py-8 lg:min-h-[calc(100svh-12rem)] lg:px-8 lg:py-8 xl:min-h-[720px]"
         >
           <motion.div
             aria-hidden="true"
@@ -352,17 +364,13 @@ export default function Home() {
               </motion.div>
 
               <motion.h1
-                initial={reduceMotion ? false : { opacity: 0, y: 22 }}
-                animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                initial={false}
                 className="mt-4 max-w-[21.5rem] text-[2.04rem] font-semibold leading-[0.98] text-[#241D15] text-balance min-[390px]:max-w-[23rem] min-[390px]:text-[2.24rem] min-[430px]:max-w-[25rem] min-[430px]:text-[2.42rem] sm:mt-5 sm:max-w-4xl sm:text-5xl lg:text-6xl xl:text-7xl"
               >
                 Atlas Noir Parfum
               </motion.h1>
               <motion.p
-                initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-                animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-                transition={{ duration: 0.62, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                initial={false}
                 className="mt-3 max-w-[22rem] text-[0.88rem] leading-6 text-[#4B4034]/80 min-[430px]:max-w-[24rem] sm:mt-4 sm:max-w-2xl sm:text-base sm:leading-7 lg:text-lg lg:leading-8"
               >
                 Des parfums 10k sélectionnés avec soin, au style élégant et au meilleur rapport qualité-prix.
@@ -375,7 +383,7 @@ export default function Home() {
               >
                 <Users className="h-4 w-4 text-[#B89455]" />
                 <span>Approuvé par nos clients</span>
-                <span className="flex text-[#C8A96B]" aria-label="Note cinq étoiles">
+                <span className="flex text-[#C8A96B]" role="img" aria-label="Note cinq étoiles">
                   {Array.from({ length: 5 }).map((_, index) => (
                     <Star key={index} className="h-3 w-3 fill-current" />
                   ))}
@@ -389,7 +397,7 @@ export default function Home() {
               animate={reduceMotion ? undefined : { opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
               className="relative z-10 mx-auto -mt-1 h-[226px] w-full max-w-[22rem] min-[390px]:h-[238px] min-[430px]:h-[252px] min-[430px]:max-w-[24rem] sm:-mt-5 sm:h-[330px] sm:max-w-[36rem] lg:-mt-6 lg:h-[370px] lg:max-w-[46rem]"
-              style={hasMounted ? { y: bottleY, scale: bottleScale } : undefined}
+              style={hasMounted ? { y: bottleY, scale: bottleScale, x: parallaxX } : undefined}
             >
               <motion.div
                 initial={false}
@@ -499,7 +507,7 @@ export default function Home() {
                   <Button
                     asChild
                     size="lg"
-                    className="min-h-12 w-full rounded-full bg-[#2A2A2A] px-6 text-sm font-semibold text-white shadow-[0_14px_38px_rgba(42,42,42,0.28)] ring-1 ring-[#D7B870]/45 hover:bg-[#B89455] sm:w-auto sm:px-8"
+                    className="luxury-cta-shimmer min-h-12 w-full rounded-full bg-[#2A2A2A] px-6 text-sm font-semibold text-white shadow-[0_14px_38px_rgba(42,42,42,0.28)] ring-1 ring-[#D7B870]/45 hover:-translate-y-0.5 hover:bg-[#B89455] hover:shadow-[0_18px_46px_rgba(184,148,85,0.34)] sm:w-auto sm:px-8"
                   >
                     <a
                       href={adviceMessage}
@@ -733,7 +741,7 @@ export default function Home() {
                   delay={index * 0.06}
                   className="rounded-lg border border-[#C8A96B]/22 bg-white/68 p-5 shadow-lg shadow-[#C8A96B]/8 backdrop-blur-xl"
                 >
-                  <div className="mb-5 flex gap-1 text-[#C8A96B]" aria-label="Avis cinq étoiles">
+                  <div className="mb-5 flex gap-1 text-[#C8A96B]" role="img" aria-label="Avis cinq étoiles">
                     {Array.from({ length: 5 }).map((_, starIndex) => (
                       <Star key={starIndex} className="h-4 w-4 fill-current" />
                     ))}
@@ -763,18 +771,23 @@ export default function Home() {
                 </a>
               </Button>
             </MotionReveal>
-            <div className="grid grid-cols-2 gap-2 min-[390px]:gap-3 md:grid-cols-4">
+            <div className="grid auto-rows-[9rem] grid-cols-2 gap-2 min-[390px]:gap-3 sm:auto-rows-[12rem] md:grid-cols-4 md:auto-rows-[10rem]">
               {(instagramProducts.length > 0 ? instagramProducts : [undefined, undefined, undefined, undefined]).map((product, index) => (
                 <MotionFloat
                   key={product?.id || index}
                   delay={index * 0.05}
-                  className="group relative aspect-square overflow-hidden rounded-lg border border-[#C8A96B]/22 bg-[#E8DCCB] shadow-lg shadow-[#C8A96B]/8"
+                  className={`group relative overflow-hidden rounded-lg border border-[#C8A96B]/22 bg-[#E8DCCB] shadow-lg shadow-[#C8A96B]/8 ${
+                    index === 0 || index === 3 ? "row-span-2" : "row-span-1"
+                  }`}
                 >
                   <ProductImage
                     product={product}
                     className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.05]"
                   />
                   <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(250,247,242,0.06),rgba(42,42,42,0.28))]" />
+                  <div className="absolute inset-0 grid place-items-center bg-[#2A2A2A]/0 text-white opacity-0 transition duration-300 group-hover:bg-[#2A2A2A]/28 group-hover:opacity-100">
+                    <Instagram className="h-7 w-7" />
+                  </div>
                   <p className="absolute bottom-3 left-3 right-3 line-clamp-2 text-xs font-semibold uppercase tracking-[0.12em] text-white sm:bottom-4 sm:left-4 sm:right-4 sm:text-sm sm:tracking-[0.18em]">
                     {product?.name || "Atlas Noir Parfum"}
                   </p>

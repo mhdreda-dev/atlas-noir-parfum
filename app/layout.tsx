@@ -1,10 +1,23 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
+import { Inter, Playfair_Display } from "next/font/google"
 
 import "./globals.css"
 import { BUSINESS_CONFIG } from "@/lib/constants"
 import { PageTransition } from "@/components/luxury-motion"
 import { ScrollToTop } from "@/components/scroll-to-top"
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+})
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  variable: "--font-playfair",
+  display: "swap",
+})
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://atlasnoirparfum.ma"),
@@ -130,7 +143,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="antialiased bg-background text-foreground font-sans">
+      <body className={`${inter.variable} ${playfair.variable} antialiased bg-background text-foreground font-sans`}>
         <PageTransition>{children}</PageTransition>
         <ScrollToTop />
       </body>

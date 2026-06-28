@@ -62,10 +62,10 @@ export function PageTransition({ children }: { children: ReactNode }) {
   const reduceMotion = useReducedMotion()
 
   return (
-    <AnimatePresence mode="wait">
+    <AnimatePresence mode="wait" initial={false}>
       <motion.div
         key={pathname}
-        initial={reduceMotion ? false : { opacity: 0, y: 10, filter: "blur(6px)" }}
+        initial={false}
         animate={reduceMotion ? undefined : { opacity: 1, y: 0, filter: "blur(0px)" }}
         exit={reduceMotion ? undefined : { opacity: 0, y: -8, filter: "blur(6px)" }}
         transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}

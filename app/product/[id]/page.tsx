@@ -22,6 +22,7 @@ import {
   Waves,
 } from "lucide-react"
 import { ProductZoomGallery } from "@/components/product-zoom-gallery"
+import { ProductRecommendations } from "@/components/product-recommendations"
 import { PRODUCT_GENDER_LABELS, type ProductGender } from "@/lib/product-gender"
 
 interface Product {
@@ -158,7 +159,7 @@ export default function ProductDetails() {
           </MotionReveal>
 
           {/* Product Info */}
-          <MotionReveal className="luxury-glass rounded-xl p-5 sm:rounded-2xl sm:p-8 lg:p-10" delay={0.1}>
+          <MotionReveal className="luxury-glass rounded-xl p-5 sm:rounded-2xl sm:p-8 lg:sticky lg:top-24 lg:self-start lg:p-10" delay={0.1}>
           <div className="space-y-6 sm:space-y-8">
             {/* Header */}
             <div className="space-y-4">
@@ -207,10 +208,28 @@ export default function ProductDetails() {
                 {olfactoryPyramid.map((note) => (
                   <div key={note.label} className="rounded-lg border border-primary/20 bg-white/62 p-3 text-center">
                     <div className="text-xs font-semibold uppercase tracking-[0.12em] text-primary">{note.label}</div>
+                    <div className="mx-auto mt-2 h-1 rounded-full bg-gradient-to-r from-primary/35 via-primary to-primary/35" style={{ width: note.label.includes("tête") ? "45%" : note.label.includes("cœur") ? "68%" : "88%" }} />
                     <p className="mt-2 text-xs leading-5 text-foreground/70">{note.value}</p>
                   </div>
                 ))}
               </div>
+            </div>
+
+            <div className="grid gap-4 border-t border-border pt-6 sm:grid-cols-2">
+              {[
+                { label: "Longévité", value: 78, text: "6–8 heures" },
+                { label: "Projection / sillage", value: 68, text: "Modéré à soutenu" },
+              ].map((meter) => (
+                <div key={meter.label} className="rounded-lg border border-primary/20 bg-white/62 p-3">
+                  <div className="flex items-center justify-between text-xs font-semibold">
+                    <span>{meter.label}</span>
+                    <span className="text-primary">{meter.text}</span>
+                  </div>
+                  <div className="mt-3 h-2 overflow-hidden rounded-full bg-secondary">
+                    <div className="h-full rounded-full bg-gradient-to-r from-[#8C7140] to-[#D9BD80]" style={{ width: `${meter.value}%` }} />
+                  </div>
+                </div>
+              ))}
             </div>
 
             <div className="grid grid-cols-2 gap-2 border-t border-border pt-6 sm:grid-cols-4">
@@ -275,6 +294,8 @@ export default function ProductDetails() {
           </MotionReveal>
         </div>
       </main>
+
+      <ProductRecommendations currentProduct={product} />
 
       {!isSoldOut && (
         <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/90 p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-xl md:hidden">
