@@ -74,15 +74,20 @@ export function ProductCard({ id, name, price, image_url, stock_quantity, gender
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
     >
       {/* Image Container */}
-      <div className="relative aspect-[4/5] overflow-hidden bg-[linear-gradient(145deg,#fffdf9,#e8dccb)] sm:max-h-[26rem]">
+      <div
+        data-product-media
+        className="relative aspect-[4/5] overflow-hidden bg-[#E8DCCB] sm:max-h-[26rem] sm:bg-[linear-gradient(145deg,#fffdf9,#e8dccb)]"
+      >
         <motion.img
           src={productImage}
           alt={`${name} - Atlas Noir Parfum`}
           loading="lazy"
           decoding="async"
-          className="h-full w-full object-contain transition duration-700 sm:object-cover sm:group-hover:scale-[1.04]"
-          style={{ objectPosition: ["50% 50%", "46% 48%", "54% 52%"][galleryFrame] }}
-          onMouseEnter={() => setGalleryFrame((frame) => (frame + 1) % 3)}
+          className="h-full w-full object-cover object-center transition duration-700 sm:group-hover:scale-[1.04]"
+          style={{ objectPosition: canHoverImage ? ["50% 50%", "46% 48%", "54% 52%"][galleryFrame] : "50% 50%" }}
+          onMouseEnter={() => {
+            if (canHoverImage) setGalleryFrame((frame) => (frame + 1) % 3)
+          }}
           onError={(event) => {
             event.currentTarget.src = BRAND_IMAGE
           }}
@@ -90,18 +95,18 @@ export function ProductCard({ id, name, price, image_url, stock_quantity, gender
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         />
         <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-foreground/25 to-transparent" />
-        <div className="absolute left-3 top-3 flex flex-col items-start gap-1.5">
-          <Badge className="border border-[#C8A96B]/40 bg-[#2A2A2A]/92 text-[#F4D48C] shadow-lg backdrop-blur-md">
+        <div className="absolute left-2 top-2 flex flex-col items-start gap-1.5 sm:left-3 sm:top-3">
+          <Badge className="inline-flex min-h-7 min-w-[6.75rem] justify-center border border-[#C8A96B]/40 bg-[#2A2A2A]/92 px-2 text-[0.65rem] text-[#F4D48C] shadow-lg backdrop-blur-md sm:min-h-0 sm:min-w-0 sm:px-2.5 sm:text-xs">
             {isBestSeller ? <Trophy className="mr-1 h-3 w-3" /> : <Sparkles className="mr-1 h-3 w-3" />}
             {isBestSeller ? "Best Seller" : "Nouveauté"}
           </Badge>
           {!isSoldOut && (
-            <Badge className="border border-primary/30 bg-white/88 text-primary backdrop-blur-md">
+            <Badge className="inline-flex min-h-7 min-w-[6.75rem] justify-center border border-primary/30 bg-white/88 px-2 text-[0.65rem] text-primary backdrop-blur-md sm:min-h-0 sm:min-w-0 sm:px-2.5 sm:text-xs">
               Disponible
             </Badge>
           )}
         </div>
-        <Badge className="absolute right-3 top-3 border border-primary/30 bg-white/82 text-primary backdrop-blur-md">
+        <Badge className="absolute right-2 top-2 inline-flex min-h-7 min-w-[4.75rem] justify-center border border-primary/30 bg-white/82 px-2 text-[0.65rem] text-primary backdrop-blur-md sm:right-3 sm:top-3 sm:min-h-0 sm:min-w-0 sm:px-2.5 sm:text-xs">
           {PRODUCT_GENDER_LABELS[gender]}
         </Badge>
         <div className="absolute bottom-3 left-3 flex gap-2">
@@ -137,7 +142,7 @@ export function ProductCard({ id, name, price, image_url, stock_quantity, gender
       </div>
 
       {/* Content */}
-      <div className="flex flex-1 flex-col space-y-3 p-4 sm:space-y-4 sm:p-5">
+      <div data-product-content className="flex flex-1 flex-col space-y-3 p-4 sm:space-y-4 sm:p-5">
         <div>
           <h3 className="mb-2 line-clamp-2 min-h-[2.6rem] text-lg font-semibold leading-snug text-foreground sm:text-xl">
             {name}

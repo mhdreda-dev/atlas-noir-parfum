@@ -181,24 +181,32 @@ function CollectionProductSection({
                 delay={index * 0.08}
                 className="group flex h-full flex-col overflow-hidden rounded-lg border border-[#C8A96B]/22 bg-white/68 shadow-xl shadow-[#C8A96B]/10 backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-[#C8A96B]/45 hover:shadow-[#C8A96B]/18"
               >
-                <div className="relative aspect-[4/5] overflow-hidden bg-[#E8DCCB]">
+                <div data-product-media className="relative aspect-[4/5] overflow-hidden bg-[#E8DCCB]">
                   <ProductImage
                     product={product}
-                    className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.045]"
+                    className="h-full w-full object-cover object-center transition duration-700 sm:group-hover:scale-[1.045]"
                   />
-                  <span className="absolute left-4 top-4 rounded-full border border-white/70 bg-white/78 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#8C7140] backdrop-blur-md">
+                  <div className="absolute left-2 top-2 flex flex-col items-start gap-1.5 sm:hidden">
+                    <span className="inline-flex min-h-7 min-w-[6.75rem] items-center justify-center rounded-full border border-[#C8A96B]/40 bg-[#2A2A2A]/92 px-2 text-[0.65rem] font-semibold text-[#F4D48C] shadow-lg backdrop-blur-md">
+                      {index === 0 ? "Best Seller" : "Nouveauté"}
+                    </span>
+                    <span className="inline-flex min-h-7 min-w-[6.75rem] items-center justify-center rounded-full border border-white/70 bg-white/88 px-2 text-[0.65rem] font-semibold uppercase tracking-[0.08em] text-[#8C7140] backdrop-blur-md">
+                      {product.stock_quantity > 0 ? "Disponible" : "Rupture"}
+                    </span>
+                  </div>
+                  <span className="absolute left-4 top-4 hidden rounded-full border border-white/70 bg-white/78 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#8C7140] backdrop-blur-md sm:inline-flex">
                     {product.stock_quantity > 0 ? "Disponible" : "Rupture"}
                   </span>
-                  <span className="absolute right-4 top-4 rounded-full border border-white/70 bg-white/78 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#8C7140] backdrop-blur-md">
+                  <span className="absolute right-2 top-2 inline-flex min-h-7 min-w-[4.75rem] items-center justify-center rounded-full border border-white/70 bg-white/88 px-2 text-[0.65rem] font-semibold uppercase tracking-[0.08em] text-[#8C7140] backdrop-blur-md sm:right-4 sm:top-4 sm:min-h-0 sm:min-w-0 sm:bg-white/78 sm:px-3 sm:py-1 sm:text-xs sm:tracking-[0.16em]">
                     {PRODUCT_GENDER_LABELS[product.gender]}
                   </span>
-                  <span className="absolute bottom-4 left-4 rounded-full border border-[#C8A96B]/45 bg-[#2A2A2A]/92 px-3 py-1 text-xs font-semibold text-[#F4D48C] shadow-lg backdrop-blur-md">
+                  <span className="absolute bottom-4 left-4 hidden rounded-full border border-[#C8A96B]/45 bg-[#2A2A2A]/92 px-3 py-1 text-xs font-semibold text-[#F4D48C] shadow-lg backdrop-blur-md sm:inline-flex">
                     {index === 0 ? "Best Seller" : "Nouveauté"}
                   </span>
                 </div>
-                <div className="flex flex-1 flex-col space-y-4 p-5">
+                <div data-product-content className="flex flex-1 flex-col space-y-4 p-4 sm:p-5">
                   <div className="flex items-start justify-between gap-4">
-                    <h3 className="text-xl leading-tight sm:text-2xl">{product.name}</h3>
+                    <h3 className="line-clamp-2 min-h-12 text-xl leading-tight sm:min-h-0 sm:text-2xl">{product.name}</h3>
                     <p className="shrink-0 text-base font-semibold text-[#8C7140] sm:text-lg">
                       {formatPrice(product.price)}
                     </p>
@@ -282,7 +290,7 @@ export default function Home() {
       <Navigation />
       <LiveSocialProof />
 
-      <main className="pb-28 md:pb-0">
+      <main className="pb-[calc(7rem+env(safe-area-inset-bottom))] md:pb-0">
         <section
           data-home-section="hero"
           ref={heroRef}
