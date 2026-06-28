@@ -6,7 +6,8 @@ import { Navigation } from "@/components/navigation"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Trash2, Edit2, Plus, Package, DollarSign, AlertCircle } from "lucide-react"
+import { Input } from "@/components/ui/input"
+import { Trash2, Edit2, Plus, Package, DollarSign, AlertCircle, Search } from "lucide-react"
 import { ProductForm } from "@/components/admin/product-form"
 import { formatPrice } from "@/lib/constants"
 import { BRAND_IMAGE, getSafeProductImage } from "@/lib/local-images"
@@ -32,6 +33,7 @@ export default function AdminDashboard() {
   const [editingProduct, setEditingProduct] = useState<Product | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [successMessage, setSuccessMessage] = useState("")
+  const [searchQuery, setSearchQuery] = useState("")
 
   // Check authentication
   useEffect(() => {
@@ -126,7 +128,7 @@ export default function AdminDashboard() {
       const response = await fetch(`/api/products/${id}`, { method: "DELETE" })
 
       if (response.ok) {
-        setProducts(products.filter((p) => p.id !== id))
+        setProducts((current) => current.filter((product) => product.id !== id))
         setSuccessMessage("Product deleted successfully!")
         setTimeout(() => setSuccessMessage(""), 3000)
       }
@@ -142,7 +144,17 @@ export default function AdminDashboard() {
   const totalProducts = products.length
   const inStockProducts = products.filter((p) => p.stock_quantity > 0).length
   const soldOutProducts = products.filter((p) => p.stock_quantity === 0).length
+  const lowStockProducts = products.filter((p) => p.stock_quantity > 0 && p.stock_quantity <= 5)
   const totalValue = products.reduce((sum, p) => sum + p.price * p.stock_quantity, 0)
+  const normalizedSearch = searchQuery.trim().toLocaleLowerCase("fr")
+  const filteredProducts = normalizedSearch
+    ? products.filter((product) =>
+        [product.name, product.description, product.notes, PRODUCT_GENDER_LABELS[product.gender]]
+          .join(" ")
+          .toLocaleLowerCase("fr")
+          .includes(normalizedSearch),
+      )
+    : products
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-background">
@@ -166,9 +178,21 @@ export default function AdminDashboard() {
 
         {/* Success Message */}
         {successMessage && (
-          <div className="mb-6 flex items-center gap-2 rounded-lg border border-emerald-700/20 bg-emerald-50 p-4 text-sm text-emerald-800 sm:text-base">
+          <div aria-live="polite" className="mb-6 flex items-center gap-2 rounded-lg border border-emerald-700/20 bg-emerald-50 p-4 text-sm text-emerald-800 sm:text-base">
             <div className="w-2 h-2 rounded-full bg-emerald-700" />
             {successMessage}
+          </div>
+        )}
+
+        {!loading && lowStockProducts.length > 0 && (
+          <div className="mb-6 flex flex-col gap-2 rounded-lg border border-amber-600/25 bg-amber-50 p-4 text-amber-950 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-2">
+              <AlertCircle className="h-5 w-5 text-amber-700" />
+              <span className="font-semibold">{lowStockProducts.length} produit(s) en stock faible</span>
+            </div>
+            <p className="text-sm text-amber-900/75">
+              {lowStockProducts.map((product) => `${product.name} (${product.stock_quantity})`).join(" · ")}
+            </p>
           </div>
         )}
 
@@ -251,6 +275,23 @@ export default function AdminDashboard() {
           </Card>
         )}
 
+        {!loading && products.length > 0 && (
+          <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="relative w-full sm:max-w-md">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground/45" />
+              <Input
+                type="search"
+                value={searchQuery}
+                onChange={(event) => setSearchQuery(event.target.value)}
+                placeholder="Rechercher un parfum, une note ou un genre..."
+                className="min-h-11 bg-white/75 pl-10"
+                aria-label="Rechercher un produit"
+              />
+            </div>
+            <p className="text-sm text-foreground/60">{filteredProducts.length} résultat(s)</p>
+          </div>
+        )}
+
         {/* Products Table */}
         {loading ? (
           <div className="grid gap-4">
@@ -269,6 +310,15 @@ export default function AdminDashboard() {
               Add Product
             </Button>
           </Card>
+        ) : filteredProducts.length === 0 ? (
+          <Card className="luxury-glass p-8 text-center">
+            <Search className="mx-auto mb-4 h-12 w-12 text-primary/35" />
+            <h2 className="text-xl font-semibold">Aucun produit trouvé</h2>
+            <p className="mt-2 text-sm text-foreground/65">Essayez un autre nom, une note ou un genre.</p>
+            <Button variant="outline" onClick={() => setSearchQuery("")} className="mt-5 min-h-11">
+              Effacer la recherche
+            </Button>
+          </Card>
         ) : (
           <Card className="luxury-glass overflow-hidden">
             <div className="w-full overflow-x-auto">
@@ -285,7 +335,7 @@ export default function AdminDashboard() {
                   </tr>
                 </thead>
                 <tbody>
-                  {products.map((product) => (
+                  {filteredProducts.map((product) => (
                     <tr key={product.id} className="border-b border-border transition hover:bg-white/65">
                       <td className="px-4 py-4 sm:px-6">
                         <div className="flex gap-3 items-center">

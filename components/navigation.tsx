@@ -31,7 +31,7 @@ export function Navigation() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
-          <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-3">
+          <Link href="/" className="flex min-h-11 min-w-0 items-center gap-2 sm:gap-3">
             <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border border-primary/35 bg-black shadow-sm sm:h-10 sm:w-10">
               <Image
                 src="/atlasnoirlogo.jpeg"
@@ -72,7 +72,7 @@ export function Navigation() {
 
           {/* Mobile Menu Button */}
           <motion.button
-            className="grid h-10 w-10 place-items-center rounded-full border border-border bg-white/65 text-foreground md:hidden"
+            className="grid h-11 w-11 place-items-center rounded-full border border-border bg-white/65 text-foreground md:hidden"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
             aria-expanded={isOpen}

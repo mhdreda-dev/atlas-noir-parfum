@@ -27,6 +27,7 @@ interface ProductFormProps {
 }
 
 export function ProductForm({ initialData, onSubmit, isLoading }: ProductFormProps) {
+  const [imageFileName, setImageFileName] = useState("")
   const [formData, setFormData] = useState(
     initialData || {
       name: "",
@@ -52,6 +53,7 @@ export function ProductForm({ initialData, onSubmit, isLoading }: ProductFormPro
     const file = e.target.files?.[0]
     if (!file) return
 
+    setImageFileName(file.name)
     const reader = new FileReader()
     reader.onload = () => {
       const result = reader.result as string
@@ -190,14 +192,21 @@ export function ProductForm({ initialData, onSubmit, isLoading }: ProductFormPro
               className="max-w-full text-sm"
             />
             {formData.image_url && (
-              <img
-                src={getSafeProductImage(formData.image_url)}
-                alt="preview"
-                className="h-24 w-24 rounded object-cover"
-                onError={(event) => {
-                  event.currentTarget.src = BRAND_IMAGE
-                }}
-              />
+              <div className="flex items-center gap-3 rounded-lg border border-primary/20 bg-white/65 p-3">
+                <img
+                  src={getSafeProductImage(formData.image_url)}
+                  alt="Aperçu du produit"
+                  className="h-24 w-24 rounded-lg border border-border object-contain"
+                  onError={(event) => {
+                    event.currentTarget.src = BRAND_IMAGE
+                  }}
+                />
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold">Aperçu de l'image</p>
+                  <p className="mt-1 truncate text-xs text-foreground/60">{imageFileName || "Image actuelle du produit"}</p>
+                  <p className="mt-1 text-xs text-primary">Recadrage préservé · sans déformation</p>
+                </div>
+              </div>
             )}
           </div>
         </div>

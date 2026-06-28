@@ -9,7 +9,18 @@ import { Badge } from "@/components/ui/badge"
 import Link from "next/link"
 import { formatPrice, getWhatsAppLink } from "@/lib/constants"
 import { MotionPress, MotionReveal } from "@/components/luxury-motion"
-import { ChevronLeft, MessageCircle, PackageCheck, ShieldCheck, Sparkles, Truck } from "lucide-react"
+import {
+  CalendarDays,
+  ChevronLeft,
+  Clock3,
+  MessageCircle,
+  PackageCheck,
+  PartyPopper,
+  ShieldCheck,
+  Sparkles,
+  Truck,
+  Waves,
+} from "lucide-react"
 import { ProductZoomGallery } from "@/components/product-zoom-gallery"
 import { PRODUCT_GENDER_LABELS, type ProductGender } from "@/lib/product-gender"
 
@@ -93,10 +104,41 @@ export default function ProductDetails() {
   const whatsappMessage = `Bonjour Atlas Noir Parfum, je souhaite commander ${product.name} à ${formatPrice(product.price)}. Pouvez-vous confirmer sa disponibilité et la livraison au Maroc ?`
   const whatsappLink = getWhatsAppLink(whatsappMessage)
   const galleryImages = [product.image_url, product.image_url, product.image_url]
+  const noteParts = product.notes
+    ?.split(/[,;|\n]/)
+    .map((note) => note.trim())
+    .filter(Boolean)
+  const olfactoryPyramid = [
+    { label: "Notes de tête", value: noteParts?.[0] || "Agrumes frais et accords lumineux" },
+    { label: "Notes de cœur", value: noteParts?.[1] || "Accords floraux et épicés élégants" },
+    { label: "Notes de fond", value: noteParts?.slice(2).join(", ") || "Bois ambrés et muscs doux" },
+  ]
+  const productInsights = [
+    { icon: Clock3, label: "Tenue indicative", value: "6 à 8 heures" },
+    { icon: Waves, label: "Sillage", value: "Modéré à soutenu" },
+    { icon: CalendarDays, label: "Saison", value: "Toute saison" },
+    { icon: PartyPopper, label: "Occasion", value: "Quotidien & soirée" },
+  ]
+  const productSchema = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.description || `Parfum 10k ${product.name} sélectionné par Atlas Noir Parfum.`,
+    image: "https://atlasnoirparfum.ma/atlasnoirlogo.jpeg",
+    brand: { "@type": "Brand", name: "Atlas Noir Parfum" },
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "MAD",
+      price: product.price,
+      availability: isSoldOut ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
+      url: `https://atlasnoirparfum.ma/product/${product.id}`,
+    },
+  }
 
   return (
     <div className="flex min-h-screen flex-col overflow-x-hidden">
       <Navigation />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }} />
 
       <main className="mx-auto w-full max-w-7xl flex-1 overflow-x-hidden px-4 pb-28 pt-7 sm:px-6 sm:pt-10 lg:px-8 lg:py-14">
         {/* Breadcrumb */}
@@ -157,14 +199,32 @@ export default function ProductDetails() {
             )}
 
             {/* Notes */}
-            {product.notes && (
-              <div className="border-t border-border pt-6">
-                <h2 className="mb-2 text-sm font-semibold uppercase tracking-[0.22em] text-primary">
-                  Notes olfactives
-                </h2>
-                <p className="text-sm leading-relaxed text-foreground/80 sm:text-base">{product.notes}</p>
+            <div className="border-t border-border pt-6">
+              <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.22em] text-primary">
+                Pyramide olfactive
+              </h2>
+              <div className="grid gap-2 sm:grid-cols-3">
+                {olfactoryPyramid.map((note) => (
+                  <div key={note.label} className="rounded-lg border border-primary/20 bg-white/62 p-3 text-center">
+                    <div className="text-xs font-semibold uppercase tracking-[0.12em] text-primary">{note.label}</div>
+                    <p className="mt-2 text-xs leading-5 text-foreground/70">{note.value}</p>
+                  </div>
+                ))}
               </div>
-            )}
+            </div>
+
+            <div className="grid grid-cols-2 gap-2 border-t border-border pt-6 sm:grid-cols-4">
+              {productInsights.map((insight) => {
+                const Icon = insight.icon
+                return (
+                  <div key={insight.label} className="rounded-lg border border-primary/20 bg-white/62 p-3">
+                    <Icon className="mb-2 h-4 w-4 text-primary" />
+                    <div className="text-[0.65rem] font-semibold uppercase tracking-[0.08em] text-foreground/55">{insight.label}</div>
+                    <p className="mt-1 text-xs font-medium text-foreground/80">{insight.value}</p>
+                  </div>
+                )
+              })}
+            </div>
 
             <div className="grid gap-3 border-t border-border pt-6 sm:grid-cols-3">
               {productAssurances.map((assurance) => {

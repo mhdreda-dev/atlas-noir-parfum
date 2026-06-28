@@ -6,10 +6,13 @@ import Link from "next/link"
 import {
   Award,
   BadgeCheck,
+  CheckCircle2,
+  Clock3,
   Gem,
   Gift,
   HeartHandshake,
   Instagram,
+  LockKeyhole,
   Mars,
   MessageCircle,
   PackageCheck,
@@ -18,6 +21,7 @@ import {
   Sparkles,
   Star,
   Truck,
+  Users,
   Venus,
 } from "lucide-react"
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion"
@@ -85,6 +89,43 @@ const testimonials = [
   },
 ]
 
+const orderConfidence = [
+  {
+    icon: LockKeyhole,
+    title: "Commande WhatsApp sécurisée",
+    text: "Vous confirmez le parfum, le prix et l'adresse directement avec notre équipe avant validation.",
+  },
+  {
+    icon: Clock3,
+    title: "Livraison claire",
+    text: "Confirmation rapide, préparation soignée puis suivi jusqu'à la livraison partout au Maroc.",
+  },
+  {
+    icon: CheckCircle2,
+    title: "Satisfaction accompagnée",
+    text: "Un conseil humain avant la commande pour choisir une senteur adaptée à votre style et votre occasion.",
+  },
+]
+
+const faqs = [
+  {
+    question: "Comment commander un parfum ?",
+    answer: "Choisissez votre parfum, cliquez sur WhatsApp et confirmez simplement la référence, le prix et votre adresse.",
+  },
+  {
+    question: "Livrez-vous partout au Maroc ?",
+    answer: "Oui. La livraison est disponible partout au Maroc avec une confirmation et un suivi clair de votre commande.",
+  },
+  {
+    question: "Pouvez-vous m'aider à choisir une senteur ?",
+    answer: "Oui. Indiquez-nous vos goûts, votre budget et l'occasion sur WhatsApp pour recevoir une recommandation personnalisée.",
+  },
+  {
+    question: "Quels sont les délais de livraison ?",
+    answer: "Le délai est confirmé sur WhatsApp selon votre ville et la disponibilité du parfum choisi.",
+  },
+]
+
 const whyChooseUs = [
   { icon: Gem, title: "Sélection premium", text: "Des signatures homme, femme et unisexes choisies pour leur tenue et leur élégance." },
   { icon: BadgeCheck, title: "Rapport qualité-prix", text: "Des parfums 10k sélectionnés avec une promesse simple et lisible." },
@@ -105,6 +146,8 @@ function ProductImage({ product, className }: { product?: Product; className?: s
     <img
       src={image}
       alt={product ? `${product.name} Atlas Noir Parfum` : "Atlas Noir Parfum"}
+      loading="lazy"
+      decoding="async"
       className={className}
       onError={(event) => {
         event.currentTarget.src = BRAND_IMAGE
@@ -162,6 +205,9 @@ function CollectionProductSection({
                   <span className="absolute right-4 top-4 rounded-full border border-white/70 bg-white/78 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#8C7140] backdrop-blur-md">
                     {PRODUCT_GENDER_LABELS[product.gender]}
                   </span>
+                  <span className="absolute bottom-4 left-4 rounded-full border border-[#C8A96B]/45 bg-[#2A2A2A]/92 px-3 py-1 text-xs font-semibold text-[#F4D48C] shadow-lg backdrop-blur-md">
+                    {index === 0 ? "Best Seller" : "Nouveauté"}
+                  </span>
                 </div>
                 <div className="flex flex-1 flex-col space-y-4 p-5">
                   <div className="flex items-start justify-between gap-4">
@@ -183,7 +229,7 @@ function CollectionProductSection({
                       rel="noopener noreferrer"
                       aria-label={`Commander ${product.name} sur WhatsApp`}
                     >
-                      <ShoppingBag className="h-4 w-4" />
+                      <MessageCircle className="h-4 w-4" />
                       Commander sur WhatsApp
                     </a>
                   </Button>
@@ -321,6 +367,20 @@ export default function Home() {
               >
                 Des parfums 10k sélectionnés avec soin, au style élégant et au meilleur rapport qualité-prix.
               </motion.p>
+              <motion.div
+                initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+                animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.24 }}
+                className="mt-3 inline-flex items-center gap-2 rounded-full border border-[#D7B870]/35 bg-white/75 px-3 py-2 text-xs font-medium text-[#4B4034] shadow-sm backdrop-blur-xl"
+              >
+                <Users className="h-4 w-4 text-[#B89455]" />
+                <span>Approuvé par nos clients</span>
+                <span className="flex text-[#C8A96B]" aria-label="Note cinq étoiles">
+                  {Array.from({ length: 5 }).map((_, index) => (
+                    <Star key={index} className="h-3 w-3 fill-current" />
+                  ))}
+                </span>
+              </motion.div>
             </div>
 
             <motion.div
@@ -439,7 +499,7 @@ export default function Home() {
                   <Button
                     asChild
                     size="lg"
-                    className="min-h-11 w-full rounded-full bg-[#B89455] px-5 text-sm font-semibold text-white shadow-xl shadow-[#B89455]/22 hover:bg-[#A27D3D] sm:min-h-12 sm:w-auto sm:px-7"
+                    className="min-h-12 w-full rounded-full bg-[#2A2A2A] px-6 text-sm font-semibold text-white shadow-[0_14px_38px_rgba(42,42,42,0.28)] ring-1 ring-[#D7B870]/45 hover:bg-[#B89455] sm:w-auto sm:px-8"
                   >
                     <a
                       href={adviceMessage}
@@ -577,6 +637,58 @@ export default function Home() {
         </section>
 
         <section className="px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-20">
+          <div className="mx-auto max-w-7xl">
+            <MotionReveal className="mb-8 text-center">
+              <span className="luxury-badge">Commande en toute confiance</span>
+              <h2 className="mx-auto mt-4 max-w-3xl text-3xl leading-tight sm:text-5xl">
+                Simple sur WhatsApp, suivie jusqu'à votre porte.
+              </h2>
+            </MotionReveal>
+            <div className="grid gap-3 md:grid-cols-3">
+              {orderConfidence.map((item, index) => {
+                const Icon = item.icon
+                return (
+                  <MotionReveal
+                    key={item.title}
+                    delay={index * 0.05}
+                    className="rounded-lg border border-[#C8A96B]/22 bg-white/68 p-5 shadow-lg shadow-[#C8A96B]/8 backdrop-blur-xl"
+                  >
+                    <div className="mb-4 grid h-11 w-11 place-items-center rounded-full bg-[#2A2A2A] text-[#F4D48C]">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <h3 className="font-sans text-base font-semibold">{item.title}</h3>
+                    <p className="mt-2 text-sm leading-7 text-[#2A2A2A]/68">{item.text}</p>
+                  </MotionReveal>
+                )
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section className="px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-20">
+          <div className="mx-auto max-w-4xl">
+            <MotionReveal className="mb-8 text-center">
+              <span className="luxury-badge">Questions fréquentes</span>
+              <h2 className="mx-auto mt-4 text-3xl leading-tight sm:text-5xl">Tout savoir avant de commander.</h2>
+            </MotionReveal>
+            <div className="space-y-3">
+              {faqs.map((faq) => (
+                <details
+                  key={faq.question}
+                  className="group rounded-lg border border-[#C8A96B]/24 bg-white/72 p-4 shadow-lg shadow-[#C8A96B]/7 backdrop-blur-xl sm:p-5"
+                >
+                  <summary className="cursor-pointer list-none pr-8 font-semibold text-[#2A2A2A] marker:content-none">
+                    {faq.question}
+                    <span className="float-right text-[#8C7140] transition group-open:rotate-45">+</span>
+                  </summary>
+                  <p className="mt-3 border-t border-[#C8A96B]/18 pt-3 text-sm leading-7 text-[#2A2A2A]/68">{faq.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-20">
           <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
             <MotionReveal className="rounded-lg border border-[#C8A96B]/22 bg-white/60 p-5 shadow-2xl shadow-[#C8A96B]/10 backdrop-blur-xl sm:p-8">
               <span className="luxury-badge">Pourquoi nous choisir</span>
@@ -683,7 +795,7 @@ export default function Home() {
               </p>
             </div>
             <MotionPress>
-              <Button asChild size="sm" className="h-8 w-full bg-[#25D366] px-3 text-xs text-white shadow-lg shadow-[#25D366]/15 hover:bg-[#1fb457] sm:h-12 sm:w-auto sm:px-7 sm:text-base">
+              <Button asChild size="sm" className="min-h-11 w-full bg-[#25D366] px-3 text-xs text-white shadow-lg shadow-[#25D366]/15 hover:bg-[#1fb457] sm:h-12 sm:w-auto sm:px-7 sm:text-base">
                 <a href={adviceMessage} target="_blank" rel="noopener noreferrer">
                   <MessageCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   WhatsApp

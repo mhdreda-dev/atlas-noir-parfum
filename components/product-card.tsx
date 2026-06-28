@@ -8,7 +8,7 @@ import { formatPrice, getWhatsAppLink } from "@/lib/constants"
 import { BRAND_IMAGE, getSafeProductImage } from "@/lib/local-images"
 import { PRODUCT_GENDER_LABELS, type ProductGender } from "@/lib/product-gender"
 import { motion, useReducedMotion } from "framer-motion"
-import { Eye, ShoppingBag } from "lucide-react"
+import { Eye, MessageCircle, Sparkles, Trophy } from "lucide-react"
 
 interface ProductCardProps {
   id: number
@@ -25,6 +25,8 @@ export function ProductCard({ id, name, price, image_url, stock_quantity, gender
   const whatsappLink = getWhatsAppLink(whatsappMessage)
   const reduceMotion = useReducedMotion()
   const productImage = getSafeProductImage(image_url)
+  const isBestSeller = id % 2 === 0
+  const isNewArrival = !isBestSeller
   const [canHoverImage, setCanHoverImage] = useState(false)
 
   useEffect(() => {
@@ -39,7 +41,7 @@ export function ProductCard({ id, name, price, image_url, stock_quantity, gender
 
   return (
     <motion.div
-      className="group luxury-glass flex h-full flex-col overflow-hidden rounded-xl transition duration-300 hover:border-primary/45 hover:shadow-primary/10"
+      className="group luxury-glass flex h-full flex-col overflow-hidden rounded-xl transition duration-300 hover:border-primary/55 hover:shadow-[0_24px_70px_rgba(140,113,64,0.22)]"
       initial={reduceMotion ? false : { opacity: 0, y: 18 }}
       whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
@@ -51,6 +53,8 @@ export function ProductCard({ id, name, price, image_url, stock_quantity, gender
         <motion.img
           src={productImage}
           alt={`${name} - Atlas Noir Parfum`}
+          loading="lazy"
+          decoding="async"
           className="h-full w-full object-contain object-center transition duration-700 sm:object-cover sm:group-hover:scale-[1.04]"
           onError={(event) => {
             event.currentTarget.src = BRAND_IMAGE
@@ -59,11 +63,17 @@ export function ProductCard({ id, name, price, image_url, stock_quantity, gender
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         />
         <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-foreground/25 to-transparent" />
-        {!isSoldOut && (
-          <Badge className="absolute left-3 top-3 border border-primary/30 bg-white/82 text-primary backdrop-blur-md">
-            Disponible
+        <div className="absolute left-3 top-3 flex flex-col items-start gap-1.5">
+          <Badge className="border border-[#C8A96B]/40 bg-[#2A2A2A]/92 text-[#F4D48C] shadow-lg backdrop-blur-md">
+            {isBestSeller ? <Trophy className="mr-1 h-3 w-3" /> : <Sparkles className="mr-1 h-3 w-3" />}
+            {isBestSeller ? "Best Seller" : "Nouveauté"}
           </Badge>
-        )}
+          {!isSoldOut && (
+            <Badge className="border border-primary/30 bg-white/88 text-primary backdrop-blur-md">
+              Disponible
+            </Badge>
+          )}
+        </div>
         <Badge className="absolute right-3 top-3 border border-primary/30 bg-white/82 text-primary backdrop-blur-md">
           {PRODUCT_GENDER_LABELS[gender]}
         </Badge>
@@ -114,8 +124,8 @@ export function ProductCard({ id, name, price, image_url, stock_quantity, gender
                 className="gap-2"
                 aria-label={`Commander ${name} sur WhatsApp`}
               >
-                <ShoppingBag className="h-4 w-4" />
-                Commander
+                <MessageCircle className="h-4 w-4" />
+                WhatsApp
               </a>
             </Button>
           )}

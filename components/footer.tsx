@@ -32,7 +32,7 @@ export function Footer() {
             href={`https://wa.me/${BUSINESS_CONFIG.WHATSAPP_NUMBER}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2 inline-flex h-9 w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 text-[0.68rem] font-bold uppercase tracking-[0.08em] text-white shadow-lg shadow-[#25D366]/18"
+            className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 text-[0.68rem] font-bold uppercase tracking-[0.08em] text-white shadow-lg shadow-[#25D366]/18"
           >
             <MessageCircle className="h-4 w-4" />
             WhatsApp — Réponse rapide
@@ -43,14 +43,14 @@ export function Footer() {
               href={BUSINESS_CONFIG.INSTAGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-7 items-center justify-center gap-1.5 rounded-full border border-[#C8A96B]/28 bg-white/70 px-3 text-[0.65rem] font-semibold text-[#8C7140]"
+              className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-[#C8A96B]/28 bg-white/70 px-4 text-[0.65rem] font-semibold text-[#8C7140]"
             >
               <Instagram className="h-3.5 w-3.5" />
               Instagram
             </a>
             <Link
               href="/contact"
-              className="inline-flex h-7 items-center justify-center gap-1.5 rounded-full border border-[#C8A96B]/28 bg-white/70 px-3 text-[0.65rem] font-semibold text-[#8C7140]"
+              className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-[#C8A96B]/28 bg-white/70 px-4 text-[0.65rem] font-semibold text-[#8C7140]"
             >
               <Mail className="h-3.5 w-3.5" />
               Contact

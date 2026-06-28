@@ -36,6 +36,7 @@ export function ProductZoomGallery({ images, productName, isSoldOut }: ProductZo
           <motion.img
             src={activeImage}
             alt={productName}
+            decoding="async"
             className="h-full w-full object-cover"
             onError={(event) => {
               event.currentTarget.src = BRAND_IMAGE
@@ -87,6 +88,8 @@ export function ProductZoomGallery({ images, productName, isSoldOut }: ProductZo
             <img
               src={image}
               alt=""
+              loading="lazy"
+              decoding="async"
               className="h-full w-full rounded-md object-cover sm:rounded-lg"
               onError={(event) => {
                 event.currentTarget.src = BRAND_IMAGE

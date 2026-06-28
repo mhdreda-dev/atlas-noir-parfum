@@ -4,10 +4,14 @@ import type { Metadata, Viewport } from "next"
 import "./globals.css"
 import { BUSINESS_CONFIG } from "@/lib/constants"
 import { PageTransition } from "@/components/luxury-motion"
+import { ScrollToTop } from "@/components/scroll-to-top"
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://atlasnoirparfum.ma"),
-  title: `${BUSINESS_CONFIG.BRAND_NAME} | Parfums 10k au Maroc`,
+  title: {
+    default: `${BUSINESS_CONFIG.BRAND_NAME} | Parfums 10k au Maroc`,
+    template: `%s | ${BUSINESS_CONFIG.BRAND_NAME}`,
+  },
   applicationName: BUSINESS_CONFIG.BRAND_NAME,
   description:
     "Atlas Noir Parfum propose des parfums 10k et des senteurs premium au meilleur rapport qualité-prix, avec livraison partout au Maroc et commande simple via WhatsApp.",
@@ -31,6 +35,9 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: "/",
+    languages: {
+      "fr-MA": "/",
+    },
   },
   formatDetection: {
     email: true,
@@ -47,10 +54,16 @@ export const metadata: Metadata = {
       "Parfums 10k et senteurs premium pour homme, femme et unisexe, avec livraison partout au Maroc et commande simple via WhatsApp.",
     images: [
       {
+        url: "/luxury-perfume-brand-luxury-aesthetic.jpg",
+        width: 1200,
+        height: 630,
+        alt: `${BUSINESS_CONFIG.BRAND_NAME} - parfums 10k et senteurs premium`,
+      },
+      {
         url: "/atlasnoirlogo.jpeg",
         width: 1125,
         height: 1125,
-        alt: `${BUSINESS_CONFIG.BRAND_NAME} - parfums 10k et senteurs premium`,
+        alt: `Logo ${BUSINESS_CONFIG.BRAND_NAME}`,
       },
     ],
   },
@@ -59,7 +72,7 @@ export const metadata: Metadata = {
     title: `${BUSINESS_CONFIG.BRAND_NAME} | Parfums 10k au Maroc`,
     description:
       "Parfums 10k, senteurs premium, excellent rapport qualité-prix et livraison partout au Maroc.",
-    images: ["/atlasnoirlogo.jpeg"],
+    images: ["/luxury-perfume-brand-luxury-aesthetic.jpg"],
   },
   robots: {
     index: true,
@@ -119,6 +132,7 @@ export default function RootLayout({
       </head>
       <body className="antialiased bg-background text-foreground font-sans">
         <PageTransition>{children}</PageTransition>
+        <ScrollToTop />
       </body>
     </html>
   )
