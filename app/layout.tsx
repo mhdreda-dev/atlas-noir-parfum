@@ -6,24 +6,29 @@ import { BUSINESS_CONFIG } from "@/lib/constants"
 import { PageTransition } from "@/components/luxury-motion"
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://eleganceparfum.ma"),
-  title: `${BUSINESS_CONFIG.BRAND_NAME} | Parfums originaux importés d'Espagne`,
+  metadataBase: new URL("https://atlasnoirparfum.ma"),
+  title: `${BUSINESS_CONFIG.BRAND_NAME} | Parfums 10k au Maroc`,
   applicationName: BUSINESS_CONFIG.BRAND_NAME,
   description:
-    "Elegance Parfum propose des parfums 100% originaux importés directement d'Espagne pour homme et femme, avec prix en DH, livraison rapide et support WhatsApp.",
+    "Atlas Noir Parfum propose des parfums 10k et des senteurs premium au meilleur rapport qualité-prix, avec livraison partout au Maroc et commande simple via WhatsApp.",
   keywords: [
-    "Elegance Parfum",
-    "parfum original Maroc",
-    "parfums Espagne",
+    "Atlas Noir Parfum",
+    "parfums 10k Maroc",
+    "senteurs premium",
     "parfum homme",
     "parfum femme",
-    "parfum luxe DH",
+    "parfum prix DH",
     "boutique parfum Maroc",
   ],
   authors: [{ name: BUSINESS_CONFIG.BRAND_NAME }],
   creator: BUSINESS_CONFIG.BRAND_NAME,
   publisher: BUSINESS_CONFIG.BRAND_NAME,
   category: "beauty",
+  icons: {
+    icon: "/atlasnoirlogo.jpeg",
+    shortcut: "/atlasnoirlogo.jpeg",
+    apple: "/atlasnoirlogo.jpeg",
+  },
   alternates: {
     canonical: "/",
   },
@@ -35,26 +40,26 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "fr_MA",
-    url: "https://eleganceparfum.ma",
+    url: "https://atlasnoirparfum.ma",
     siteName: BUSINESS_CONFIG.BRAND_NAME,
-    title: `${BUSINESS_CONFIG.BRAND_NAME} | Parfums originaux importés d'Espagne`,
+    title: `${BUSINESS_CONFIG.BRAND_NAME} | Parfums 10k au Maroc`,
     description:
-      "Boutique premium de parfums authentiques importés d'Espagne, pour homme et femme, avec livraison rapide et conseil WhatsApp.",
+      "Parfums 10k et senteurs premium pour homme, femme et unisexe, avec livraison partout au Maroc et commande simple via WhatsApp.",
     images: [
       {
-        url: "/luxury-perfume-brand-luxury-aesthetic.jpg",
-        width: 1200,
-        height: 630,
-        alt: `${BUSINESS_CONFIG.BRAND_NAME} - parfums originaux importés d'Espagne`,
+        url: "/atlasnoirlogo.jpeg",
+        width: 1125,
+        height: 1125,
+        alt: `${BUSINESS_CONFIG.BRAND_NAME} - parfums 10k et senteurs premium`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${BUSINESS_CONFIG.BRAND_NAME} | Parfums originaux importés d'Espagne`,
+    title: `${BUSINESS_CONFIG.BRAND_NAME} | Parfums 10k au Maroc`,
     description:
-      "Parfums 100% originaux importés d'Espagne, prix en DH, livraison rapide et support WhatsApp.",
-    images: ["/luxury-perfume-brand-luxury-aesthetic.jpg"],
+      "Parfums 10k, senteurs premium, excellent rapport qualité-prix et livraison partout au Maroc.",
+    images: ["/atlasnoirlogo.jpeg"],
   },
   robots: {
     index: true,
@@ -74,17 +79,16 @@ const structuredData = {
   "@type": "Store",
   name: BUSINESS_CONFIG.BRAND_NAME,
   description:
-    "Boutique premium de parfums originaux importés d'Espagne, avec livraison au Maroc et conseil WhatsApp.",
-  url: "https://eleganceparfum.ma",
-  image: "https://eleganceparfum.ma/luxury-perfume-brand-luxury-aesthetic.jpg",
-  email: BUSINESS_CONFIG.CONTACT_EMAIL,
+    "Boutique de parfums 10k et senteurs premium, avec livraison partout au Maroc et commande simple via WhatsApp.",
+  url: "https://atlasnoirparfum.ma",
+  image: "https://atlasnoirparfum.ma/atlasnoirlogo.jpeg",
   telephone: BUSINESS_CONFIG.WHATSAPP_DISPLAY,
   address: {
     "@type": "PostalAddress",
     addressCountry: "MA",
     addressLocality: "Maroc",
   },
-  sameAs: [BUSINESS_CONFIG.INSTAGRAM_URL, BUSINESS_CONFIG.TIKTOK_URL],
+  sameAs: [BUSINESS_CONFIG.INSTAGRAM_URL],
 }
 
 export const viewport: Viewport = {
@@ -105,7 +109,7 @@ export default function RootLayout({
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="canonical" href="https://eleganceparfum.ma" />
+        <link rel="canonical" href="https://atlasnoirparfum.ma" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

@@ -5,7 +5,7 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { formatPrice, getWhatsAppLink } from "@/lib/constants"
-import { ELEGANCE_BRAND_IMAGE, getSafeProductImage } from "@/lib/local-images"
+import { BRAND_IMAGE, getSafeProductImage } from "@/lib/local-images"
 import { PRODUCT_GENDER_LABELS, type ProductGender } from "@/lib/product-gender"
 import { motion, useReducedMotion } from "framer-motion"
 import { Eye, ShoppingBag } from "lucide-react"
@@ -21,7 +21,7 @@ interface ProductCardProps {
 
 export function ProductCard({ id, name, price, image_url, stock_quantity, gender }: ProductCardProps) {
   const isSoldOut = stock_quantity === 0
-  const whatsappMessage = `Bonjour, je souhaite commander ${name} à ${formatPrice(price)}.`
+  const whatsappMessage = `Bonjour Atlas Noir Parfum, je souhaite commander ${name} à ${formatPrice(price)}. Pouvez-vous confirmer sa disponibilité et la livraison au Maroc ?`
   const whatsappLink = getWhatsAppLink(whatsappMessage)
   const reduceMotion = useReducedMotion()
   const productImage = getSafeProductImage(image_url)
@@ -50,10 +50,10 @@ export function ProductCard({ id, name, price, image_url, stock_quantity, gender
       <div className="relative aspect-[4/5] overflow-hidden bg-[linear-gradient(145deg,#fffdf9,#e8dccb)] sm:max-h-[26rem]">
         <motion.img
           src={productImage}
-          alt={`${name} - parfum original Elegance Parfum`}
+          alt={`${name} - Atlas Noir Parfum`}
           className="h-full w-full object-contain object-center transition duration-700 sm:object-cover sm:group-hover:scale-[1.04]"
           onError={(event) => {
-            event.currentTarget.src = ELEGANCE_BRAND_IMAGE
+            event.currentTarget.src = BRAND_IMAGE
           }}
           whileHover={reduceMotion || !canHoverImage ? undefined : { scale: 1.08 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}

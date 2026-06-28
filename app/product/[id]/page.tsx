@@ -25,7 +25,7 @@ interface Product {
 }
 
 const productAssurances = [
-  { icon: ShieldCheck, title: "Original vérifié", text: "Sélection importée d'Espagne." },
+  { icon: ShieldCheck, title: "Qualité sélectionnée", text: "Senteur choisie avec soin." },
   { icon: PackageCheck, title: "Préparation premium", text: "Commande confirmée sur WhatsApp." },
   { icon: Truck, title: "Livraison suivie", text: "Accompagnement jusqu'à réception." },
 ]
@@ -90,7 +90,7 @@ export default function ProductDetails() {
   }
 
   const isSoldOut = product.stock_quantity === 0
-  const whatsappMessage = `Bonjour, je souhaite commander ${product.name} à ${formatPrice(product.price)}.`
+  const whatsappMessage = `Bonjour Atlas Noir Parfum, je souhaite commander ${product.name} à ${formatPrice(product.price)}. Pouvez-vous confirmer sa disponibilité et la livraison au Maroc ?`
   const whatsappLink = getWhatsAppLink(whatsappMessage)
   const galleryImages = [product.image_url, product.image_url, product.image_url]
 
@@ -139,7 +139,7 @@ export default function ProductDetails() {
               </div>
               {!isSoldOut && (
                 <div className="grid grid-cols-3 gap-2">
-                  {["Authentique", "Prix DH", "Conseil"].map((item) => (
+                  {["Parfum 10k", "Prix DH", "Conseil"].map((item) => (
                     <div key={item} className="rounded-lg border border-primary/20 bg-white/62 px-2 py-2 text-center text-[0.68rem] font-semibold uppercase tracking-[0.08em] text-primary sm:text-xs">
                       {item}
                     </div>

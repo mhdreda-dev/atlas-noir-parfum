@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
 import { BUSINESS_CONFIG, formatPrice } from "@/lib/constants"
-import { ELEGANCE_BRAND_IMAGE, getSafeProductImage } from "@/lib/local-images"
+import { BRAND_IMAGE, getSafeProductImage } from "@/lib/local-images"
 import { PRODUCT_GENDER_LABELS, PRODUCT_GENDERS, type ProductGender } from "@/lib/product-gender"
 
 interface ProductFormProps {
@@ -195,7 +195,7 @@ export function ProductForm({ initialData, onSubmit, isLoading }: ProductFormPro
                 alt="preview"
                 className="h-24 w-24 rounded object-cover"
                 onError={(event) => {
-                  event.currentTarget.src = ELEGANCE_BRAND_IMAGE
+                  event.currentTarget.src = BRAND_IMAGE
                 }}
               />
             )}

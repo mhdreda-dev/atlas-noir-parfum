@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge"
 import { Trash2, Edit2, Plus, Package, DollarSign, AlertCircle } from "lucide-react"
 import { ProductForm } from "@/components/admin/product-form"
 import { formatPrice } from "@/lib/constants"
-import { ELEGANCE_BRAND_IMAGE, getSafeProductImage } from "@/lib/local-images"
+import { BRAND_IMAGE, getSafeProductImage } from "@/lib/local-images"
 import { PRODUCT_GENDER_LABELS, type ProductGender } from "@/lib/product-gender"
 
 interface Product {
@@ -294,7 +294,7 @@ export default function AdminDashboard() {
                             alt={product.name}
                             className="h-12 w-12 rounded-lg border border-border object-cover"
                             onError={(event) => {
-                              event.currentTarget.src = ELEGANCE_BRAND_IMAGE
+                              event.currentTarget.src = BRAND_IMAGE
                             }}
                           />
                           <div className="min-w-0">

@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import Image from "next/image"
 import { usePathname, useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { useState } from "react"
@@ -31,13 +32,20 @@ export function Navigation() {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-3">
-            <span className="h-9 w-9 shrink-0 overflow-hidden rounded-full border border-primary/35 bg-white shadow-sm sm:h-10 sm:w-10">
-              <img src="/elegance-parfum-logo.jpeg" alt="Elegance Parfum logo" className="h-full w-full object-cover" />
+            <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border border-primary/35 bg-black shadow-sm sm:h-10 sm:w-10">
+              <Image
+                src="/atlasnoirlogo.jpeg"
+                alt="Logo Atlas Noir Parfum"
+                fill
+                priority
+                sizes="(min-width: 640px) 40px, 36px"
+                className="object-cover"
+              />
             </span>
             <span className="truncate text-lg font-semibold text-foreground min-[390px]:text-xl sm:text-2xl">
               {BUSINESS_CONFIG.BRAND_NAME}
             </span>
-            <span className="hidden text-xs uppercase tracking-[0.22em] text-muted-foreground lg:inline">Import original Espagne</span>
+            <span className="hidden text-xs uppercase tracking-[0.22em] text-muted-foreground lg:inline">Parfums 10k</span>
           </Link>
 
           {/* Desktop Navigation */}

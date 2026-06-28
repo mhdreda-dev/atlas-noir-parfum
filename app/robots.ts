@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/admin/login", "/api/"],
     },
-    sitemap: "https://eleganceparfum.ma/sitemap.xml",
+    sitemap: "https://atlasnoirparfum.ma/sitemap.xml",
   }
 }

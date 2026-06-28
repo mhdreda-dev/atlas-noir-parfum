@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Card } from "@/components/ui/card"
 import Link from "next/link"
+import Image from "next/image"
 
 export default function AdminLogin() {
   const router = useRouter()
@@ -48,8 +49,18 @@ export default function AdminLogin() {
       <Card className="w-full max-w-md p-8 space-y-6">
         {/* Logo */}
         <div className="text-center space-y-2">
+          <div className="relative mx-auto h-20 w-20 overflow-hidden rounded-full border border-primary/35 bg-black shadow-lg shadow-primary/15">
+            <Image
+              src="/atlasnoirlogo.jpeg"
+              alt="Logo Atlas Noir Parfum"
+              fill
+              priority
+              sizes="80px"
+              className="object-cover"
+            />
+          </div>
           <h1 className="text-3xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-            Elegance Parfum
+            Atlas Noir Parfum
           </h1>
           <p className="text-sm text-foreground/70">Admin Dashboard Login</p>
         </div>
@@ -66,7 +77,7 @@ export default function AdminLogin() {
             <label className="text-sm font-medium">Email</label>
             <Input
               type="email"
-              placeholder="admin@eleganceparfum.ma"
+              placeholder="admin@atlasnoirparfum.ma"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -92,11 +103,6 @@ export default function AdminLogin() {
         </form>
 
         {/* Demo Info */}
-        <div className="p-4 bg-secondary/10 rounded-lg border border-secondary/20 text-sm text-foreground/70">
-          <p className="font-semibold mb-2">Demo Credentials:</p>
-          <p>Email: ala......@gmail.com</p>
-          <p>Password: DemoPass123</p>
-        </div>
 
         {/* Back Link */}
         <div className="text-center">

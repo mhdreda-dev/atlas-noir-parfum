@@ -13,7 +13,7 @@ A modern, production-ready luxury perfume e-commerce website built with Next.js,
 - **Accessibility**: WCAG compliant with proper ARIA labels
 - **Database**: Neon PostgreSQL integration
 - **WhatsApp Integration**: Direct WhatsApp contact links
-- **Naira Pricing**: Nigerian Naira currency support
+- **Prix en dirhams** : prise en charge du dirham marocain (DH)
 
 ## 📋 Prerequisites
 
@@ -120,9 +120,10 @@ Update `lib/constants.ts` with your business details:
 
 ```typescript
 export const BUSINESS_CONFIG = {
-  WHATSAPP_NUMBER: "2347030421369",
-  CONTACT_EMAIL: "mariamoyin0809@outlook.com",
-  LOCATION_ADDRESS: "Opposite Old MTD, Akarigbo Road, Sabo, Sagamu",
+  WHATSAPP_NUMBER: "212625685698",
+  WHATSAPP_DISPLAY: "0625685698",
+  INSTAGRAM_HANDLE: "atlasnoirparfum",
+  LOCATION_ADDRESS: "Livraison partout au Maroc",
   // ... other config
 }
 ```
@@ -192,8 +193,8 @@ npm install
 
 ## 📞 Support
 
-- Email: mariamoyin0809@outlook.com
-- WhatsApp: 07030421369
+- Instagram: @atlasnoirparfum
+- WhatsApp: 0625685698
 
 ## 📄 License
 

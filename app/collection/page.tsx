@@ -69,7 +69,7 @@ export default function Collection() {
               <div>
                 <h1 className="text-4xl font-semibold sm:text-5xl md:text-6xl">Collection</h1>
                 <p className="mt-3 max-w-2xl text-sm text-foreground/70 sm:mt-4 sm:text-base">
-                  Découvrez nos parfums originaux importés d'Espagne, classés par signatures homme et femme.
+                  Découvrez nos parfums 10k et nos senteurs premium, classés par signatures homme, femme et unisexe.
                 </p>
               </div>
               <div className="w-fit rounded-lg border border-primary/25 bg-primary/10 px-3 py-2 text-sm font-medium text-primary sm:rounded-xl sm:px-4 sm:py-3">

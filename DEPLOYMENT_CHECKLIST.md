@@ -133,11 +133,11 @@ npm run start
 ## 📞 Business Information
 
 **Contact Details:**
-- Email: mariamoyin0809@outlook.com
-- WhatsApp: 07030421369
-- Location: Opposite Old MTD, Akarigbo Road, Sabo, Sagamu
+- Instagram: @atlasnoirparfum
+- WhatsApp: 0625685698
+- Livraison: partout au Maroc
 
-**Currency:** Nigerian Naira (₦)
+**Currency:** Dirham marocain (DH)
 
 **Business Hours:**
 - Monday - Friday: 9:00 AM - 6:00 PM

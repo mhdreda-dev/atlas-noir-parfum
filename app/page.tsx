@@ -26,7 +26,7 @@ import { MotionFloat, MotionPress, MotionReveal } from "@/components/luxury-moti
 import { Navigation } from "@/components/navigation"
 import { Button } from "@/components/ui/button"
 import { BUSINESS_CONFIG, formatPrice, getWhatsAppLink } from "@/lib/constants"
-import { ELEGANCE_BRAND_IMAGE, getSafeProductImage } from "@/lib/local-images"
+import { BRAND_IMAGE, getSafeProductImage } from "@/lib/local-images"
 import { PRODUCT_GENDER_LABELS, type ProductGender, withProductGender } from "@/lib/product-gender"
 
 type Product = {
@@ -41,10 +41,10 @@ type Product = {
 }
 
 const trustItems = [
-  { icon: ShieldCheck, title: "100% Original", mobileTitle: "Original", text: "Produits authentiques vérifiés" },
-  { icon: BadgeCheck, title: "Importé d'Espagne", mobileTitle: "Espagne", text: "Sélection premium directe" },
-  { icon: Truck, title: "Livraison Rapide", mobileTitle: "Livraison", text: "Commande soignée au Maroc" },
-  { icon: MessageCircle, title: "Support WhatsApp", mobileTitle: "WhatsApp", text: "Conseil parfum personnalisé" },
+  { icon: ShieldCheck, title: "Qualité sélectionnée", mobileTitle: "Qualité", text: "Senteurs premium choisies avec soin" },
+  { icon: BadgeCheck, title: "Excellent rapport qualité-prix", mobileTitle: "Prix juste", text: "Des parfums 10k accessibles" },
+  { icon: Truck, title: "Livraison au Maroc", mobileTitle: "Livraison", text: "Disponible partout au Maroc" },
+  { icon: MessageCircle, title: "Commande simple", mobileTitle: "WhatsApp", text: "Confirmation directe sur WhatsApp" },
 ]
 
 const heroPerfumeImages = [
@@ -62,16 +62,16 @@ const categories = [
 ]
 
 const premiumGuarantees = [
-  { icon: ShieldCheck, title: "Authenticité vérifiée", text: "Chaque parfum est sélectionné comme produit original importé d'Espagne." },
-  { icon: PackageCheck, title: "Commande soignée", text: "Préparation propre, emballage élégant et confirmation directe sur WhatsApp." },
-  { icon: Truck, title: "Livraison suivie", text: "Accompagnement clair jusqu'à la réception de votre commande au Maroc." },
+  { icon: ShieldCheck, title: "Qualité sélectionnée", text: "Des senteurs choisies pour offrir une expérience élégante au quotidien." },
+  { icon: PackageCheck, title: "Commande simple", text: "Choisissez votre parfum et confirmez directement votre commande sur WhatsApp." },
+  { icon: Truck, title: "Livraison au Maroc", text: "Livraison disponible partout au Maroc avec suivi clair de votre commande." },
 ]
 
 const testimonials = [
   {
     name: "Sara M.",
     context: "Cliente collection Femme",
-    text: "Le parfum était original, bien emballé, et la recommandation sur WhatsApp était très précise.",
+    text: "La senteur était élégante, bien emballée, et la recommandation sur WhatsApp était très précise.",
   },
   {
     name: "Yassine B.",
@@ -87,7 +87,7 @@ const testimonials = [
 
 const whyChooseUs = [
   { icon: Gem, title: "Sélection premium", text: "Des signatures homme, femme et unisexes choisies pour leur tenue et leur élégance." },
-  { icon: BadgeCheck, title: "Origine claire", text: "Des parfums authentiques importés d'Espagne avec une promesse simple et lisible." },
+  { icon: BadgeCheck, title: "Rapport qualité-prix", text: "Des parfums 10k sélectionnés avec une promesse simple et lisible." },
   { icon: HeartHandshake, title: "Conseil direct", text: "Une conversation WhatsApp pour confirmer le parfum, le budget et l'occasion." },
   { icon: Award, title: "Expérience fiable", text: "Prix en DH, suivi client et commande sans tunnel compliqué." },
 ]
@@ -104,10 +104,10 @@ function ProductImage({ product, className }: { product?: Product; className?: s
   return (
     <img
       src={image}
-      alt={product ? `${product.name} Elegance Parfum` : "Elegance Parfum"}
+      alt={product ? `${product.name} Atlas Noir Parfum` : "Atlas Noir Parfum"}
       className={className}
       onError={(event) => {
-        event.currentTarget.src = ELEGANCE_BRAND_IMAGE
+        event.currentTarget.src = BRAND_IMAGE
       }}
     />
   )
@@ -171,7 +171,7 @@ function CollectionProductSection({
                     </p>
                   </div>
                   <p className="line-clamp-2 text-sm text-[#2A2A2A]/62">
-                    {product.notes || product.description || "Parfum original importé d'Espagne."}
+                    {product.notes || product.description || "Parfum 10k à la senteur premium."}
                   </p>
                   <Button
                     asChild
@@ -237,7 +237,7 @@ export default function Home() {
   }, [])
 
   const adviceMessage = getWhatsAppLink(
-    `Bonjour ${BUSINESS_CONFIG.BRAND_NAME}, j'ai besoin d'un conseil pour choisir un parfum original importé d'Espagne.`,
+    `Bonjour ${BUSINESS_CONFIG.BRAND_NAME}, j'ai besoin d'un conseil pour choisir un parfum 10k adapté à mon style.`,
   )
   const hommeProducts = products.filter((product) => product.gender === "homme")
   const femmeProducts = products.filter((product) => product.gender === "femme")
@@ -302,7 +302,7 @@ export default function Home() {
                 className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#D7B870]/42 bg-white/78 px-3 py-2 text-[0.58rem] font-semibold uppercase tracking-[0.11em] text-[#8C7140] shadow-sm shadow-[#D7B870]/10 backdrop-blur-xl min-[390px]:px-3.5 min-[390px]:text-[0.62rem] sm:px-4 sm:text-xs sm:tracking-[0.2em]"
               >
                 <Sparkles className="h-3.5 w-3.5 shrink-0" />
-                <span>PARFUMS ORIGINAUX IMPORTÉS D’ESPAGNE</span>
+                <span>PARFUMS 10K · SENTEURS PREMIUM</span>
               </motion.div>
 
               <motion.h1
@@ -311,7 +311,7 @@ export default function Home() {
                 transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
                 className="mt-4 max-w-[21.5rem] text-[2.04rem] font-semibold leading-[0.98] text-[#241D15] text-balance min-[390px]:max-w-[23rem] min-[390px]:text-[2.24rem] min-[430px]:max-w-[25rem] min-[430px]:text-[2.42rem] sm:mt-5 sm:max-w-4xl sm:text-5xl lg:text-6xl xl:text-7xl"
               >
-                L’art du parfum, signé Elegance.
+                Atlas Noir Parfum
               </motion.h1>
               <motion.p
                 initial={reduceMotion ? false : { opacity: 0, y: 18 }}
@@ -319,7 +319,7 @@ export default function Home() {
                 transition={{ duration: 0.62, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
                 className="mt-3 max-w-[22rem] text-[0.88rem] leading-6 text-[#4B4034]/80 min-[430px]:max-w-[24rem] sm:mt-4 sm:max-w-2xl sm:text-base sm:leading-7 lg:text-lg lg:leading-8"
               >
-                Une sélection premium de parfums pour homme et femme, avec conseil WhatsApp et livraison au Maroc.
+                Des parfums 10k sélectionnés avec soin, au style élégant et au meilleur rapport qualité-prix.
               </motion.p>
             </div>
 
@@ -526,7 +526,7 @@ export default function Home() {
         <CollectionProductSection
           badge="Homme"
           title="Collection Homme"
-          subtitle="Parfums masculins importés d'Espagne"
+          subtitle="Parfums 10k masculins aux senteurs élégantes"
           products={hommeProducts}
           loading={loading}
         />
@@ -534,7 +534,7 @@ export default function Home() {
         <CollectionProductSection
           badge="Femme"
           title="Collection Femme"
-          subtitle="Parfums féminins importés d'Espagne"
+          subtitle="Parfums 10k féminins aux senteurs élégantes"
           products={femmeProducts}
           loading={loading}
         />
@@ -664,7 +664,7 @@ export default function Home() {
                   />
                   <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(250,247,242,0.06),rgba(42,42,42,0.28))]" />
                   <p className="absolute bottom-3 left-3 right-3 line-clamp-2 text-xs font-semibold uppercase tracking-[0.12em] text-white sm:bottom-4 sm:left-4 sm:right-4 sm:text-sm sm:tracking-[0.18em]">
-                    {product?.name || "Elegance Parfum"}
+                    {product?.name || "Atlas Noir Parfum"}
                   </p>
                 </MotionFloat>
               ))}
@@ -679,7 +679,7 @@ export default function Home() {
               <h2 className="mt-1.5 text-xl leading-tight sm:mt-4 sm:text-5xl">Besoin d'un conseil parfum ?</h2>
               <p className="mt-4 hidden max-w-2xl text-[#2A2A2A]/65 sm:block sm:text-base sm:leading-7">
                 Parlez-nous de votre style, de votre budget en DH et de l'occasion. Nous vous recommandons le parfum
-                original le plus adapté.
+                10k le plus adapté.
               </p>
             </div>
             <MotionPress>

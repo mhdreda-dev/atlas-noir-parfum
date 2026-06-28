@@ -2,19 +2,19 @@
 export const ValidationRules = {
   email: {
     pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-    message: "Please enter a valid email address",
+    message: "Veuillez saisir une adresse e-mail valide",
   },
   phone: {
     pattern: /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/,
-    message: "Please enter a valid phone number",
+    message: "Veuillez saisir un numéro de téléphone valide",
   },
   name: {
     pattern: /^[a-zA-Z\s]{2,50}$/,
-    message: "Name must be 2-50 characters and contain only letters",
+    message: "Le nom doit contenir entre 2 et 50 lettres",
   },
   url: {
     pattern: /^(https?:\/\/)?([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)*\/?$/,
-    message: "Please enter a valid URL",
+    message: "Veuillez saisir une URL valide",
   },
 } as const
 
@@ -56,7 +56,7 @@ export function validateFormData(data: Record<string, string>): {
   }
 
   if (!data.message || data.message.trim().length < 10) {
-    errors.message = "Message must be at least 10 characters"
+    errors.message = "Le message doit contenir au moins 10 caractères"
   }
 
   return {

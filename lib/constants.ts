@@ -2,27 +2,24 @@
 // Business Configuration
 export const BUSINESS_CONFIG = {
   // WhatsApp Business Number
-  WHATSAPP_NUMBER: "212690126763",
-  WHATSAPP_DISPLAY: "+212 690-126763",
+  WHATSAPP_NUMBER: "212625685698",
+  WHATSAPP_DISPLAY: "0625685698",
   
   // Brand
-  BRAND_NAME: "Elegance Parfum",
-  TAGLINE: "Boutique de parfums de luxe",
+  BRAND_NAME: "Atlas Noir Parfum",
+  TAGLINE: "Parfums 10k et senteurs premium",
   
   // Currency
   CURRENCY_SYMBOL: "DH",
   CURRENCY_CODE: "MAD",
   
   // Contact Information
-  CONTACT_EMAIL: "contact@eleganceparfum.ma",
-  LOCATION_ADDRESS: "Parfums originaux importés d'Espagne, Maroc",
-  LOCATION_NAME: "Boutique premium",
+  LOCATION_ADDRESS: "Livraison partout au Maroc",
+  LOCATION_NAME: "Maroc",
   
   // Social Media
-  INSTAGRAM_HANDLE: "eleganceparfum__2",
-  INSTAGRAM_URL: "https://www.instagram.com/eleganceparfum__2",
-  TIKTOK_HANDLE: "eleganceparfum",
-  TIKTOK_URL: "https://www.tiktok.com/@eleganceparfum",
+  INSTAGRAM_HANDLE: "atlasnoirparfum",
+  INSTAGRAM_URL: "https://www.instagram.com/atlasnoirparfum",
 } as const
 
 export const formatPrice = (price: number): string => {

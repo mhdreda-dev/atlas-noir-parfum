@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { motion, useReducedMotion } from "framer-motion"
 import { Badge } from "@/components/ui/badge"
-import { ELEGANCE_BRAND_IMAGE, getSafeProductImage } from "@/lib/local-images"
+import { BRAND_IMAGE, getSafeProductImage } from "@/lib/local-images"
 
 type ProductZoomGalleryProps = {
   images: string[]
@@ -15,8 +15,8 @@ export function ProductZoomGallery({ images, productName, isSoldOut }: ProductZo
   const [selectedImage, setSelectedImage] = useState(0)
   const [lens, setLens] = useState({ x: 50, y: 50, visible: false })
   const reduceMotion = useReducedMotion()
-  const safeImages = images.length > 0 ? images.map((image) => getSafeProductImage(image)) : [ELEGANCE_BRAND_IMAGE]
-  const activeImage = safeImages[selectedImage] || ELEGANCE_BRAND_IMAGE
+  const safeImages = images.length > 0 ? images.map((image) => getSafeProductImage(image)) : [BRAND_IMAGE]
+  const activeImage = safeImages[selectedImage] || BRAND_IMAGE
 
   return (
     <div className="w-full overflow-hidden">
@@ -38,7 +38,7 @@ export function ProductZoomGallery({ images, productName, isSoldOut }: ProductZo
             alt={productName}
             className="h-full w-full object-cover"
             onError={(event) => {
-              event.currentTarget.src = ELEGANCE_BRAND_IMAGE
+              event.currentTarget.src = BRAND_IMAGE
             }}
             initial={reduceMotion ? false : { scale: 1.02, opacity: 0 }}
             animate={reduceMotion ? undefined : { scale: 1, opacity: 1 }}
@@ -89,7 +89,7 @@ export function ProductZoomGallery({ images, productName, isSoldOut }: ProductZo
               alt=""
               className="h-full w-full rounded-md object-cover sm:rounded-lg"
               onError={(event) => {
-                event.currentTarget.src = ELEGANCE_BRAND_IMAGE
+                event.currentTarget.src = BRAND_IMAGE
               }}
             />
           </motion.button>

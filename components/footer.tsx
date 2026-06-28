@@ -1,4 +1,5 @@
 import Link from "next/link"
+import Image from "next/image"
 import { BUSINESS_CONFIG } from "@/lib/constants"
 import { Instagram, Mail, MessageCircle, Sparkles } from "lucide-react"
 import { MotionReveal } from "@/components/luxury-motion"
@@ -9,16 +10,22 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-sm rounded-2xl border border-[#C8A96B]/24 bg-white/86 p-2.5 text-center shadow-xl shadow-[#C8A96B]/12 backdrop-blur-xl sm:hidden">
           <div className="flex items-center justify-center gap-2">
-            <span className="h-7 w-7 shrink-0 overflow-hidden rounded-full border border-[#C8A96B]/35 bg-white shadow-sm">
-              <img src="/elegance-parfum-logo.jpeg" alt="Elegance Parfum logo" className="h-full w-full object-cover" />
+            <span className="relative h-7 w-7 shrink-0 overflow-hidden rounded-full border border-[#C8A96B]/35 bg-black shadow-sm">
+              <Image
+                src="/atlasnoirlogo.jpeg"
+                alt="Logo Atlas Noir Parfum"
+                fill
+                sizes="28px"
+                className="object-cover"
+              />
             </span>
             <span className="text-[0.74rem] font-semibold uppercase leading-none tracking-[0.14em] text-[#2A2A2A]">
-              Elegance Parfum
+              Atlas Noir Parfum
             </span>
           </div>
 
           <p className="mx-auto mt-1.5 max-w-[17rem] text-[0.7rem] leading-4 text-[#2A2A2A]/62">
-            Parfums originaux importés d’Espagne pour homme et femme.
+            Parfums 10k et senteurs premium pour homme, femme et unisexe.
           </p>
 
           <a
@@ -53,7 +60,7 @@ export function Footer() {
           <div className="my-1.5 h-px bg-[#C8A96B]/18" />
 
           <p className="text-[0.58rem] font-semibold uppercase tracking-[0.14em] text-[#8C7140]">
-            Importé d’Espagne
+            Livraison partout au Maroc
           </p>
 
           <div className="mt-1.5 flex justify-center gap-1.5">
@@ -68,7 +75,7 @@ export function Footer() {
           </div>
 
           <p className="mt-1.5 text-[0.56rem] uppercase tracking-[0.08em] text-[#2A2A2A]/42">
-            © Elegance Parfum
+            © Atlas Noir Parfum
           </p>
         </div>
 
@@ -77,14 +84,14 @@ export function Footer() {
           <div>
             <p className="inline-flex max-w-full items-center gap-2 text-xs uppercase tracking-[0.16em] text-primary sm:text-sm sm:tracking-[0.28em]">
               <Sparkles className="h-4 w-4" />
-              Boutique de parfums de luxe
+              Parfums 10k · Senteurs premium
             </p>
             <h2 className="mt-3 max-w-3xl text-3xl font-semibold leading-tight sm:mt-4 sm:text-5xl">
-              Elegance Parfum, des parfums 100% originaux importés d'Espagne.
+              Atlas Noir Parfum, l'élégance au meilleur rapport qualité-prix.
             </h2>
           </div>
           <p className="max-w-2xl text-sm text-foreground/60 lg:text-right">
-            Sélection premium pour homme et femme, conseil personnalisé, prix en DH et commande rapide via WhatsApp.
+            Des senteurs sélectionnées avec soin, des prix en DH et une commande simple via WhatsApp.
           </p>
         </MotionReveal>
 
@@ -92,13 +99,19 @@ export function Footer() {
           {/* Brand */}
           <div>
             <div className="mb-4 flex min-w-0 items-center gap-3">
-              <span className="h-12 w-12 shrink-0 overflow-hidden rounded-full border border-primary/35 bg-white shadow-sm">
-                <img src="/elegance-parfum-logo.jpeg" alt="Elegance Parfum logo" className="h-full w-full object-cover" />
+              <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-primary/35 bg-black shadow-sm">
+                <Image
+                  src="/atlasnoirlogo.jpeg"
+                  alt="Logo Atlas Noir Parfum"
+                  fill
+                  sizes="48px"
+                  className="object-cover"
+                />
               </span>
               <h3 className="min-w-0 text-2xl font-semibold leading-tight text-foreground">{BUSINESS_CONFIG.BRAND_NAME}</h3>
             </div>
             <p className="text-sm text-foreground/70">
-              {BUSINESS_CONFIG.TAGLINE} spécialisée dans les parfums originaux importés directement d'Espagne.
+              {BUSINESS_CONFIG.TAGLINE}, sélectionnés avec soin pour accompagner votre quotidien.
             </p>
           </div>
 
@@ -176,7 +189,7 @@ export function Footer() {
         </div>
 
         <div className="border-t border-border pt-6 text-center text-[0.68rem] uppercase tracking-[0.14em] text-foreground/45 sm:pt-8 sm:text-xs sm:tracking-[0.22em]">
-          <p>&copy; 2026 {BUSINESS_CONFIG.BRAND_NAME} - parfums originaux importés d'Espagne. All rights reserved.</p>
+          <p>&copy; 2026 {BUSINESS_CONFIG.BRAND_NAME} - parfums 10k et senteurs premium. Tous droits réservés.</p>
         </div>
         </div>
       </div>

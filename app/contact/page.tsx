@@ -57,7 +57,7 @@ export default function Contact() {
       // Reset success message after 5 seconds
       setTimeout(() => setSubmitted(false), 5000)
     } catch (error) {
-      setSubmitError("Failed to send message. Please try again.")
+      setSubmitError("Impossible d'envoyer le message. Veuillez réessayer.")
       console.error("Form submission error:", error)
     } finally {
       setLoading(false)
@@ -71,9 +71,9 @@ export default function Contact() {
       <main className="mx-auto w-full max-w-6xl flex-1 overflow-x-hidden px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
         {/* Header */}
         <div className="mb-10 text-center sm:mb-16">
-          <h1 className="mb-4 text-4xl font-bold sm:text-5xl">Get In Touch</h1>
+          <h1 className="mb-4 text-4xl font-bold sm:text-5xl">Contactez-nous</h1>
           <p className="mx-auto max-w-2xl text-base text-foreground/70 sm:text-xl">
-            Have questions about our fragrances? We'd love to hear from you. Reach out and let's connect.
+            Une question sur nos parfums 10k ? Notre équipe vous accompagne dans votre choix et votre commande.
           </p>
         </div>
 
@@ -81,30 +81,29 @@ export default function Contact() {
           {/* Contact Information */}
           {[
             {
-              title: "Email",
-              content: BUSINESS_CONFIG.CONTACT_EMAIL,
-              description: "Send us your inquiries anytime",
+              title: "Parfums 10k",
+              content: "Senteurs premium",
+              description: "Une sélection élégante au meilleur rapport qualité-prix",
             },
             {
               title: "WhatsApp",
               content: BUSINESS_CONFIG.WHATSAPP_DISPLAY,
-              description: "Quick responses and personalized assistance",
+              description: "Commande simple et accompagnement personnalisé",
               link: `https://wa.me/${BUSINESS_CONFIG.WHATSAPP_NUMBER}`,
             },
             {
               title: "Instagram",
               content: `@${BUSINESS_CONFIG.INSTAGRAM_HANDLE}`,
-              description: "Follow us for updates and offers",
+              description: "Suivez nos nouveautés et nos offres",
               link: BUSINESS_CONFIG.INSTAGRAM_URL,
             },
             {
-              title: "TikTok",
-              content: `@${BUSINESS_CONFIG.TIKTOK_HANDLE}`,
-              description: "Watch our latest videos and trends",
-              link: BUSINESS_CONFIG.TIKTOK_URL,
+              title: "Commande",
+              content: "Simple et rapide",
+              description: "Choisissez votre parfum et confirmez sur WhatsApp",
             },
             {
-              title: "Location",
+              title: "Livraison",
               content: BUSINESS_CONFIG.LOCATION_NAME,
               description: BUSINESS_CONFIG.LOCATION_ADDRESS,
             },
@@ -130,12 +129,12 @@ export default function Contact() {
 
         {/* Contact Form */}
         <Card className="mx-auto max-w-2xl p-5 sm:p-8">
-          <h2 className="text-2xl font-bold mb-6">Send us a Message</h2>
+          <h2 className="text-2xl font-bold mb-6">Envoyez-nous un message</h2>
 
           {submitted && (
             <div className="mb-6 p-4 bg-green-100 border border-green-300 rounded-lg text-green-800">
-              <p className="font-medium">✓ Thank you for reaching out!</p>
-              <p className="text-sm">We'll get back to you within 24 hours.</p>
+              <p className="font-medium">✓ Merci pour votre message !</p>
+              <p className="text-sm">Nous vous répondrons dans les meilleurs délais.</p>
             </div>
           )}
 
@@ -149,7 +148,7 @@ export default function Contact() {
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div className="space-y-2">
                 <label htmlFor="name" className="text-sm font-medium">
-                  Full Name <span className="text-destructive">*</span>
+                  Nom complet <span className="text-destructive">*</span>
                 </label>
                 <Input
                   id="name"
@@ -157,7 +156,7 @@ export default function Contact() {
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
-                  placeholder="Your name"
+                  placeholder="Votre nom"
                   required
                   disabled={loading}
                   aria-invalid={!!errors.name}
@@ -198,7 +197,7 @@ export default function Contact() {
 
             <div className="space-y-2">
               <label htmlFor="phone" className="text-sm font-medium">
-                Phone <span className="text-muted-foreground text-xs">(Optional)</span>
+                Téléphone <span className="text-muted-foreground text-xs">(facultatif)</span>
               </label>
               <Input
                 id="phone"
@@ -228,7 +227,7 @@ export default function Contact() {
                 name="message"
                 value={formData.message}
                 onChange={handleChange}
-                placeholder="Tell us how we can help..."
+                placeholder="Comment pouvons-nous vous aider ?"
                 rows={5}
                 required
                 disabled={loading}
@@ -252,10 +251,10 @@ export default function Contact() {
               {loading ? (
                 <>
                   <span className="inline-block animate-spin mr-2">⏳</span>
-                  Sending...
+                  Envoi...
                 </>
               ) : (
-                "Send Message"
+                "Envoyer le message"
               )}
             </Button>
           </form>
